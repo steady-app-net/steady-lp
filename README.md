@@ -16,3 +16,5 @@ https://steady-app.net で公開している先行登録ページ（静的HTML�
 
 `public/` の中身を直して `main` に上げると、Netlify が自動で公開し直します（Netlify をこのリポジトリにつないだ後）。
 先行登録フォームのURLなどは `index.html` 末尾の `const STEADY` にあります（`source/build3.py` 側も同じ値にそろえてください）。
+
+12/20 から Netlify（プロジェクト steady-app-net）がこのリポジトリの main とつながっています。
