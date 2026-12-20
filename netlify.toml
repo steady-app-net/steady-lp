@@ -1,0 +1,4 @@
+# Netlify: public/ をそのまま公開する（ビルドなし）
+[build]
+  publish = "public"
+  command = ""
