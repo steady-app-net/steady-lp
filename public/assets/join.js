@@ -9,7 +9,7 @@ const PAGES = [
     { k: 'age', t: '年齢', c: 'c2', must: true, o: ['27歳以下', '28〜30歳', '31〜34歳', '35〜38歳', '39歳以上'] },
     { k: 'area', t: 'お住まい', c: 'c2', must: true, o: ['東京23区', '東京都（23区以外）', '神奈川県', '埼玉県', '千葉県', 'その他'] }] },
   { h: '相手探しのことを<br>聞かせてください', skip: true, q: [
-    { k: 'status', t: '今のお相手探しの状況に、いちばん近いものはどれですか？', o: ['真剣に探している', 'いい人がいれば会いたい', '今は探していない'] },
+    { k: 'status', t: '今のお相手探しの状況に、一番近いものはどれですか？', o: ['真剣に探している', 'いい人がいれば会いたい', '今は探していない'] },
     { k: 'apps', t: 'マッチングアプリを使ったことはありますか？', c: 'c2', o: ['今使っている', '前に使っていた', '使ったことがない'] },
     { k: 'tired', t: 'マッチングアプリや婚活で、一番疲れたことは何ですか？', c: 'c2', o: ['相手探し', 'メッセージのやりとり', '日程の調整', '会ったら考えが違った', '写真や条件で判断される'] }] },
   { h: 'Steady のことを<br>聞かせてください', skip: true, q: [
@@ -45,7 +45,7 @@ function draw() {
     ? '<button class="back" type="button" aria-label="戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
     : '<a href="/"><img src="/img/logo.svg" alt="Steady のトップへ"></a>'}<span class="left">${page + 1} / ${PAGES.length}</span></header>
     <div class="prog" aria-hidden="true">${PAGES.map((_, i) => `<i class="${i <= page ? 'on' : ''}"></i>`).join('')}</div>
-    <main><h1 tabindex="-1">${P.h}</h1>${P.skip ? '<p class="sub">答えたいものだけで大丈夫です。</p>' : ''}
+    <main><h1 tabindex="-1">${P.h}</h1>${P.skip ? '<p class="sub">答えたいものだけ、お答えください。</p>' : ''}
     <form novalidate>${P.q.map(opts).join('')}${last ? contact() : ''}
       <div class="msg" role="alert"></div>
       ${P.skip ? '<button class="skip" type="button">とばして、連絡先へ</button>' : ''}
@@ -80,7 +80,7 @@ function done() {
   const mail = esc(A.email);
   for (const k of Object.keys(A)) delete A[k];
   app.innerHTML = `<main class="done"><svg class="bow" width="134" height="105" viewBox="0 0 161 126" aria-hidden="true"><g transform="translate(-19.5 -30.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"><path pathLength="1" stroke="#f0527f" d="M100 80 C82 48, 34 38, 34 66 C34 94, 78 96, 100 80"/><path pathLength="1" stroke="#4fb6e6" d="M100 80 C118 48, 166 38, 166 66 C166 94, 122 96, 100 80"/><path pathLength="1" stroke="#f0527f" d="M100 82 C90 102, 76 124, 64 142"/><path pathLength="1" stroke="#4fb6e6" d="M100 82 C110 102, 124 124, 136 142"/></g></svg>
-    <h1 tabindex="-1">ご登録ありがとうございます</h1><p>始まるときに、<b>${mail}</b> に<br>ご案内をお送りします。</p><a class="btn ghost" href="/">トップへ戻る</a></main>`;
+    <h1 tabindex="-1">ご登録ありがとうございます</h1><p>サービスが始まるときに、<b>${mail}</b> に<br>ご案内をお送りします。</p><a class="btn ghost" href="/">トップへ戻る</a></main>`;
   scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true });
 }
 history.replaceState({ page: 0 }, '');
