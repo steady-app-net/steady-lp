@@ -1,6 +1,6 @@
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 section{padding:96px 0}
-h2{font-size:clamp(27px,4.2vw,42px);text-align:center;letter-spacing:.01em}
+h2{font-size:clamp(23px,7vw,28px);text-align:center;letter-spacing:.01em}
 br.sp{display:none}
 .tint{background:var(--page)}
 
@@ -78,9 +78,15 @@ br.sp{display:none}
 .shot{margin:0;border-radius:30px;padding:18px 14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(60,40,90,.45)}
 .shot img{display:block;width:100%;height:auto}
 
+/* お付き合いのあと */
+.moment{margin:36px auto 0;width:min(100%,400px)}
+.moment img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.days .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:860px;margin:56px auto 0;align-items:start}
+.days h3{font-size:clamp(23px,2.6vw,28px);text-align:center;margin-bottom:22px}
+
 /* 料金 */
 .fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fee div{border-radius:24px;padding:28px 20px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fee div{background:#fff;border-radius:24px;padding:28px 20px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line)}
 .fee dt{font-size:15px;font-weight:700;color:var(--ink2)}
 .fee dd{margin:0}
 .fee .v{font:600 50px/1.2 var(--fl);margin-top:6px}.fee .v small{font:700 17px/1 var(--f);margin-left:3px}
@@ -90,7 +96,7 @@ br.sp{display:none}
 
 /* よくある質問 */
 .qs{margin:44px auto 0;max-width:760px;display:grid;gap:10px}
-details{background:#fff;border-radius:18px;padding:0 22px}
+details{background:var(--page);border-radius:18px;padding:0 22px}
 summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;padding:18px 0}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:500 24px/1 var(--fl);color:var(--pt)}
@@ -118,7 +124,9 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
  .step:nth-of-type(even) .shot{order:0}
  .shot{width:min(100%,360px);margin:0 auto}
  .step{text-align:center}.step .no{font-size:76px}
+ .days .two{grid-template-columns:1fr;gap:56px;margin-top:44px}
  .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
  footer img{flex-basis:100%;object-fit:contain;object-position:left}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(min-width:700px){h2{font-size:clamp(28px,4.2vw,42px)}}
