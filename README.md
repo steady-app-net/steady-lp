@@ -1,20 +1,36 @@
 # Steady LP
 
-https://steady-app.net で公開している先行登録ページ（静的HTML）です。
+https://steady-app.net で公開しているページ（静的HTML）と、先行登録の受け口です。
+`main` に入ると、Netlify（プロジェクト steady-app-net）が自動で公開します。
 
 ## 構成
 
-- `public/` … 公開するファイル一式（Netlify はこのフォルダをそのまま出します。`netlify.toml` で指定済み）
-  - `index.html` LP本体、`privacy.html` プライバシーポリシー
-  - `steady-30s.mp4` / `steady-30s.jpg` 紹介動画とその表紙
-  - `favicon.svg`、`apple-touch-icon.png`、`steady-ogp.png`（共有時の画像）、`sns-*.png`（SNS用画像）
-- `source/` … LPを作り直すためのもの（公開されません）
-  - `build3.py` で `index.html` を生成します: `cd source && python3 build3.py ../public/index.html`
-  - `preview/` はスマホ表示の確認画像
+- `public/index.html` … LP。見た目は `assets/steady.css`（色とボタン。アプリの Steady 2.0 と同じ決まり）と `assets/lp.css`
+- `public/join/` … 先行登録の画面。中身は `assets/join.js` と `assets/join.css`
+- `public/privacy.html` … プライバシーポリシー
+- `public/img/app-*.webp` … お試し版（steady-mvp）の画面。アプリの見た目を変えたら撮り直す
+- `netlify/functions/register.mjs` … 先行登録の受け口（`/api/register`）。Google フォームに送り、回答シートに1行増える
 
-## 更新のしかた
+以前の `source/build3.py` での生成はやめました。HTML を直接直してください（前の版は git の履歴にあります）。
 
-`public/` の中身を直して `main` に上げると、Netlify が自動で公開し直します（Netlify をこのリポジトリにつないだ後）。
-先行登録フォームのURLなどは `index.html` 末尾の `const STEADY` にあります（`source/build3.py` 側も同じ値にそろえてください）。
+## 先行登録と Google フォーム
 
-12/20 から Netlify（プロジェクト steady-app-net）がこのリポジトリの main とつながっています。
+答えの保存先は、今までと同じ「Steady 先行登録（回答）」シートです。
+フォームの問いの題名や選択肢を変えると、シートに入らなくなります。変えるときは `register.mjs` の `Q` と `join.js` の `PAGES` も同じ文字に直してください。
+
+## 経路ごとのリンク
+
+`https://steady-app.net/go/（名前）` で配ると、登録されたときにシートの「Steady をどこで知りましたか」に `ref:（名前）` と入ります。
+名前は半角の小文字・数字・`-`・`_`。設定は要らず、新しい名前をそのまま使えます。
+
+| 置く場所 | リンク |
+|---|---|
+| Instagram のプロフィール | https://steady-app.net/go/ig-profile |
+| Instagram のストーリーズ | https://steady-app.net/go/ig-story |
+| X のプロフィール | https://steady-app.net/go/x-profile |
+| X の投稿 | https://steady-app.net/go/x-post |
+| TikTok のプロフィール | https://steady-app.net/go/tt-profile |
+| YouTube | https://steady-app.net/go/yt |
+| note | https://steady-app.net/go/note |
+| 知人に送る | https://steady-app.net/go/friend |
+| ヒアリングのあと | https://steady-app.net/go/interview |

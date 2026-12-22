@@ -1,0 +1,135 @@
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+h2{font-size:clamp(27px,4.2vw,42px);text-align:center;letter-spacing:.01em}
+.lead{margin:14px auto 0;max-width:34em;text-align:center;color:var(--ink2);font-size:17px;word-break:auto-phrase}
+br.sp{display:none}
+.tint{background:var(--page)}
+
+/* 上の帯 */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+.nav.on{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.nav img{height:32px;width:auto;display:block}
+.nav .links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+.nav .links a{color:var(--ink);text-decoration:none}
+.nav .btn{min-height:42px;padding:0 20px;font-size:14px;opacity:0;pointer-events:none;visibility:hidden}
+.nav.on .btn{opacity:1;pointer-events:auto;visibility:visible}
+/* 最初の画面では真ん中のロゴと二重になるので、左上のロゴは下に進んでから出す */
+.nav:not(.on) .brand{visibility:hidden}
+
+/* 最初の画面: アプリの入口と同じ動き（伏せたカードから一枚が前に出て蝶結びがかかり、ロゴになる） */
+.hero{min-height:100svh;padding:64px 22px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(31px,5.4vw,60px);letter-spacing:.01em;line-height:1.5;margin-top:14px;animation:up .6s 1.1s both}
+.hero .btn{margin-top:34px;width:min(100%,360px);animation:up .6s 1.25s both}
+.hero .when{margin-top:16px;font-size:14px;color:var(--mute);animation:up .6s 1.35s both}
+.pick{position:relative;width:390px;max-width:100vw;height:330px;flex:none}
+.pick .pk{position:absolute;inset:0;transform-origin:50% 0}
+.pick .pk::before{content:"";position:absolute;left:calc(50% - 100px);top:150px;width:200px;height:140px;border-radius:50%;background:var(--grad);filter:blur(46px);opacity:0;animation:pkGlow .8s 1.2s forwards,pkGlowOff .5s 2.5s forwards}
+.pick i{--x:0px;--y:0px;--r:0deg;position:absolute;left:calc(50% - 64px);top:96px;width:128px;height:172px;border-radius:24px;background:radial-gradient(120% 80% at 30% 20%,var(--pl),var(--pm));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 22px 40px -24px rgba(40,40,80,.5);
+ animation:pkIn .6s calc(var(--k) * .08s) var(--ease) both,pkOut .6s .95s cubic-bezier(.5,0,.3,1) forwards,pkAway .5s 2.45s cubic-bezier(.5,0,.8,.4) forwards}
+.pick i:nth-child(1){--x:-104px;--y:26px;--r:-16deg;z-index:0}
+.pick i:nth-child(2){--x:-52px;--y:8px;--r:-8deg;z-index:1;background:radial-gradient(120% 80% at 30% 20%,var(--bl),var(--bm))}
+.pick i:nth-child(3){z-index:5}
+.pick i:nth-child(4){--x:52px;--y:8px;--r:8deg;z-index:3;background:linear-gradient(150deg,#f7b3c8,#a9d9f2)}
+.pick i:nth-child(5){--x:104px;--y:26px;--r:16deg;z-index:2;background:radial-gradient(120% 80% at 30% 20%,var(--bl),var(--bm))}
+.pick i.on{animation:pkIn .6s calc(var(--k) * .08s) var(--ease) both,pkPick .65s .95s cubic-bezier(.3,1.3,.4,1) forwards,pkGone .45s 2.55s ease-out forwards}
+.pick i.on::before{content:"";position:absolute;inset:0;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(24,24,40,.07),0 24px 40px -20px rgba(60,40,90,.45);animation:pkShow .4s .95s both}
+.pick i b{position:absolute;left:14px;right:14px;bottom:14px;height:44px;border-radius:14px;background:rgba(255,255,255,.55)}
+.pick i s{position:absolute;left:24px;bottom:38px;width:56px;height:8px;border-radius:5px;background:rgba(255,255,255,.95)}
+.pick i s+s{bottom:24px;width:36px;background:rgba(255,255,255,.8)}
+.pick i.on b{background:none}
+.pick i.on s{left:36px;bottom:26px;background:#e1e3ec}
+.pick i.on s+s{bottom:13px;background:#eceef4}
+.pick .pbow{position:absolute;left:calc(50% - 67px);top:84px;z-index:30;animation:pkShow 0s 1.4s both,pkLogo .6s 2.6s cubic-bezier(.3,1.3,.4,1) forwards}
+.pick .pbow path{animation:bowDraw .75s 1.4s cubic-bezier(.55,0,.2,1) both}
+.pick .pbow path:nth-child(n+3){animation-duration:.45s;animation-delay:2.1s}
+.pick .plogo{position:absolute;left:0;right:0;top:158px;z-index:25;text-align:center}
+.pick .plogo b{display:block;font:600 76px/1 var(--fl);color:var(--ink)}
+.pick .plogo b span{display:inline-block;animation:pkLetter .5s calc(2.85s + var(--k) * .05s) cubic-bezier(.2,.9,.3,1.2) both}
+.pick .plogo small{display:block;margin-top:14px;font-size:15px;font-weight:600;letter-spacing:.12em;text-indent:.12em;color:var(--mute);animation:up .5s 3.2s both}
+@keyframes pkIn{from{opacity:0;transform:translate(calc(var(--x) * .3),calc(var(--y) + 160px))}to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes pkOut{from{transform:translate(var(--x),var(--y)) rotate(var(--r))}to{opacity:.5;transform:translate(calc(var(--x) * 1.42),calc(var(--y) + 34px)) rotate(calc(var(--r) * 1.4)) scale(.86)}}
+@keyframes pkPick{0%{z-index:20;transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{z-index:20;transform:translate(0,-26px) rotate(0deg) scale(1.22)}}
+@keyframes pkAway{from{opacity:.5;transform:translate(calc(var(--x) * 1.42),calc(var(--y) + 34px)) rotate(calc(var(--r) * 1.4)) scale(.86)}to{opacity:0;transform:translate(calc(var(--x) * 1.9),calc(var(--y) + 70px)) rotate(calc(var(--r) * 1.9)) scale(.8)}}
+@keyframes pkGone{from{opacity:1;transform:translate(0,-26px) scale(1.22)}to{opacity:0;transform:translate(0,-26px) scale(1.42)}}
+@keyframes pkLogo{from{transform:none}to{transform:translateY(-32px) scale(.866)}}
+@keyframes pkLetter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pkShow{from{opacity:0}}
+@keyframes pkGlow{to{opacity:.35}}
+@keyframes pkGlowOff{from{opacity:.35}to{opacity:0}}
+@media(max-height:720px){.pick{height:264px}.pick .pk{transform:scale(.8)}.hero h1{margin-top:6px}.hero .btn{margin-top:24px}}
+
+/* これまでと Steady */
+.vs{list-style:none;margin:48px auto 0;padding:0;max-width:860px;display:grid;gap:12px}
+.vs li{display:grid;grid-template-columns:1fr 1.15fr;border-radius:20px;overflow:hidden;background:var(--page)}
+.vs span,.vs b{padding:20px 24px;display:flex;align-items:center;line-height:1.6}
+.vs span{color:var(--mute);font-size:15px}
+.vs b{background:var(--pl);font-size:17px}
+.vs .h{background:none;border-radius:0}
+.vs .h span,.vs .h b{padding:0 24px;background:none;font-size:14px;font-weight:700}
+.vs .h b{color:var(--pt)}
+
+/* 使い方: 章の扉の番号と、アプリの画面 */
+.step{display:grid;grid-template-columns:1fr 320px;gap:72px;align-items:center;max-width:860px;margin:72px auto 0}
+.step:nth-of-type(even){grid-template-columns:320px 1fr}
+.step:nth-of-type(even) .shot{order:-1}
+.step .no{display:inline-block;font:600 88px/1 var(--fl);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:clamp(25px,3.2vw,33px);margin-top:12px}
+.step p{margin-top:14px;color:var(--ink2)}
+.voice{margin-top:18px;border-radius:18px;background:var(--bl);padding:14px 18px;font-size:15px;line-height:1.75;color:var(--ink)!important}
+.shot{margin:0;border-radius:38px;padding:9px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(60,40,90,.45)}
+.shot img{display:block;width:100%;height:auto;border-radius:30px}
+
+/* 1週間 */
+.week{list-style:none;margin:48px auto 0;padding:0;max-width:960px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.week li{background:var(--page);border-radius:20px;padding:22px 20px;text-align:center}
+.week b{display:block;font-size:15px;color:var(--pt)}
+.week span{display:block;margin-top:4px;font-size:18px;font-weight:700}
+
+/* 料金 */
+.fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fee div{border-radius:24px;padding:28px 20px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fee dt{font-size:15px;font-weight:700;color:var(--ink2)}
+.fee dd{margin:0}
+.fee .v{font:600 50px/1.2 var(--fl);margin-top:6px}.fee .v small{font:700 17px/1 var(--f);margin-left:3px}
+.fee .n{font-size:14px;color:var(--mute)}
+.note{margin:20px auto 0;max-width:44em;text-align:center;font-size:14px;color:var(--mute)}
+.beta{margin:22px auto 0;max-width:720px;border-radius:18px;background:var(--bl);padding:16px 20px;text-align:center;font-weight:700;font-size:15px;color:var(--bt)}
+
+/* よくある質問 */
+.qs{margin:44px auto 0;max-width:760px;display:grid;gap:10px}
+details{background:#fff;border-radius:18px;padding:0 22px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;padding:18px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 24px/1 var(--fl);color:var(--pt)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--ink2);font-size:15.5px}
+
+/* 先行登録 */
+.join{text-align:center}
+.join .bow{margin:0 auto 18px}
+.join .btn{margin-top:28px;width:min(100%,360px)}
+.join small{display:block;margin-top:16px;font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:36px 0 44px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+footer img{height:30px;display:block;margin-right:auto}
+footer a{color:var(--ink2);text-decoration:none}
+footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:760px){
+ br.sp{display:inline}section{padding:76px 0}
+ .nav .links{display:none}.nav .btn{margin-left:auto}
+ .lead{font-size:16px}
+ .vs{margin-top:34px}.vs span,.vs b{padding:16px 14px}.vs span{font-size:13.5px}.vs b{font-size:15px}.vs .h span,.vs .h b{padding:0 14px}
+ .step,.step:nth-of-type(even){grid-template-columns:1fr;gap:26px;margin-top:64px}
+ .step:nth-of-type(even) .shot{order:0}
+ .shot{width:min(78%,300px);margin:0 auto}
+ .step .no{font-size:76px}
+ .week{grid-template-columns:1fr;gap:8px;margin-top:32px}.week li{display:flex;align-items:center;gap:16px;text-align:left;padding:15px 20px}.week b{flex:0 0 5.5em}.week span{margin:0;font-size:16px}
+ .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
+ .note{text-align:left}
+ footer img{flex-basis:100%;object-fit:contain;object-position:left}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}

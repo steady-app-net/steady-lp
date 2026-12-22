@@ -1,4 +1,14 @@
-# Netlify: public/ をそのまま公開する（ビルドなし）
+# Netlify: public/ をそのまま公開する（ビルドなし）。先行登録の受け口だけ netlify/functions/ で動かす
 [build]
   publish = "public"
   command = ""
+
+[functions]
+  directory = "netlify/functions"
+
+# 経路ごとの短いリンク。例: https://steady-app.net/go/ig-profile
+[[redirects]]
+  from = "/go/:ref"
+  to = "/?ref=:ref"
+  status = 302
+  force = true
