@@ -82,7 +82,7 @@ br.sp{display:none}
 .moment{margin:36px auto 0;width:min(100%,400px)}
 .moment img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .days .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:860px;margin:56px auto 0;align-items:start}
-.days h3{font-size:clamp(23px,2.6vw,28px);text-align:center;margin-bottom:22px}
+.days h3{font-size:clamp(19px,5.9vw,25px);text-align:center;margin-bottom:22px}
 
 /* 料金 */
 .fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -124,6 +124,7 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
  .step:nth-of-type(even) .shot{order:0}
  .shot{width:min(100%,360px);margin:0 auto}
  .step{text-align:center}.step .no{font-size:76px}
+ .days h2{font-size:clamp(19px,6vw,28px)}
  .days .two{grid-template-columns:1fr;gap:56px;margin-top:44px}
  .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
  footer img{flex-basis:100%;object-fit:contain;object-position:left}
