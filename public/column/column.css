@@ -11,8 +11,8 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.85 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p,ul,figure{margin:0}
-ul{list-style:none;padding:0}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{list-style:none;padding:0}
 h1,h2,h3{line-height:1.45;font-weight:900}
 h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 :focus-visible{outline:3px solid var(--b);outline-offset:3px}
@@ -49,11 +49,13 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* 場面ごとの章 */
-.sec{padding:56px 0 24px}
+.sec{padding:64px 0 0}
+.sec+.wrap{margin-top:36px}
 .sec .no{display:block;font:600 64px/1 var(--fl);letter-spacing:-.02em;width:max-content;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sec h2{font-size:clamp(25px,7.2vw,34px);margin-top:10px}
 .nb{display:inline-block}
-.sec .txt{margin-top:22px}
+.txt{margin-top:22px}
+.src{font-size:12.5px;color:var(--mute);margin-left:4px;white-space:nowrap}
 .tip{display:flex;gap:14px;margin-top:22px;padding:18px 18px 18px 16px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .tip .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pl);color:var(--pt);display:grid;place-items:center}
 .tip .ic svg{width:18px;height:18px;stroke-width:2.6}
@@ -61,10 +63,10 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 .tip p{text-wrap:balance;font-weight:700;line-height:1.7;margin-top:2px}
 
 /* Steady の案内（各章の終わり） */
-.st{margin-top:28px;border-radius:30px;background:linear-gradient(160deg,var(--pl),#f3eff8 48%,var(--bl));overflow:hidden;display:grid}
+.st{border-radius:30px;background:linear-gradient(160deg,var(--pl),#f3eff8 48%,var(--bl));overflow:hidden;display:grid}
 .st .say{padding:28px 24px 0}
 .st .lab{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:var(--bt)}
-.st h3{font-size:clamp(21px,6vw,26px);margin-top:10px}
+.st .t{font-size:clamp(21px,6vw,26px);line-height:1.45;font-weight:900;margin-top:10px;color:var(--ink)}
 .st p{font-size:16px;margin-top:10px;color:var(--ink2)}
 .st .what{font-size:14px;color:var(--mute)}
 .more{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:8px;color:var(--pt);font-weight:700;font-size:16px;text-decoration:none}
@@ -133,18 +135,82 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 @keyframes hl{0%,40%{transform:none;fill:#f0527f}52%,94%{transform:translate(-2.6px,0) rotate(-10deg);fill:#c9ccd7}100%{transform:none;fill:#f0527f}}
 @keyframes hr{0%,40%{transform:none;fill:#f0527f}52%,94%{transform:translate(2.6px,0) rotate(10deg);fill:#c9ccd7}100%{transform:none;fill:#f0527f}}
 
-/* ほかの方法: 4つを同じ重さで */
-.ways{padding:72px 0 40px}
-.ways h2{font-size:clamp(23px,6.6vw,32px);text-align:center}
-.ways ul{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.ways li{padding:20px 14px 20px;border-radius:22px;background:var(--page);text-align:center;line-height:1.55}
-.ways .ic{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:#fff;color:var(--bt);display:grid;place-items:center}
-.ways b{display:block;font-size:16px}
-.ways b{text-wrap:balance}
-.ways span{display:block;margin-top:5px;font-size:14px;color:var(--mute)}
+/* 数字で見せる: 約9割 */
+.nine{margin:30px auto 0}
+.nine div{display:flex;justify-content:center;gap:5px}
+.nine i{width:26px;animation:up .4s calc(.15s + var(--k) * .07s) both}
+.nine svg{display:block;width:100%;fill:var(--p)}
+.nine i:last-child svg{fill:var(--g2)}
+.nine figcaption{margin-top:14px;font-size:18px;font-weight:700;line-height:1.7}
+.nine figcaption b{font-size:28px;font-weight:900;color:var(--pt);margin:0 3px;line-height:1.2}
+.nine small,.dots small{display:block;text-wrap:balance;word-break:auto-phrase;margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--mute)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 先に答え */
+.ans{margin:32px auto 0;max-width:560px;padding:22px 22px 14px;border-radius:24px;background:var(--bl);text-align:left}
+.ans h2{font-size:18px;color:var(--bt)}
+.ans p{margin-top:8px;font-weight:500;font-size:16.5px}
+.ans p+p{display:flex;gap:0 20px;margin-top:6px}
+.ans a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--bt);text-underline-offset:4px}
+
+/* 数字で見せる: 譲れないことの数と、当てはまる人（10×10の点） */
+.dots{margin-top:22px;padding:20px 16px 18px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;text-align:center}
+.dots figcaption,.dots small{grid-column:1/-1}
+.dots figcaption{font-weight:700;margin-bottom:16px;line-height:1.6}
+.dots small{margin-top:14px;text-wrap:balance}
+.dots i{--c:9px;display:block;position:relative;width:calc(var(--c) * 10);height:calc(var(--c) * 10);margin:0 auto 8px;background:radial-gradient(circle,var(--g2) 0 3px,transparent 3.5px) 0 0/var(--c) var(--c)}
+.dots i::before,.dots i::after{content:"";position:absolute;left:0;background:radial-gradient(circle,var(--p) 0 3.4px,transparent 3.9px) 0 0/var(--c) var(--c)}
+.dots i::before{top:0;width:100%;height:calc(var(--c) * var(--r))}
+.dots i::after{top:calc(var(--c) * var(--r));width:calc(var(--c) * var(--k));height:var(--c)}
+.dots div b{display:block;font-size:17px;line-height:1.4}
+.dots div span{display:block;font-size:14px;line-height:1.5;color:var(--ink2)}
+
+/* そのまま使える言い方 */
+.ex{margin-top:14px;padding:16px 18px 18px;border-radius:20px;background:var(--page)}
+.ex figcaption{font-size:13.5px;font-weight:700;color:var(--mute);line-height:1.6}
+.ex blockquote{position:relative;margin-top:10px;padding:13px 16px;border-radius:18px 18px 4px 18px;background:#fff;font-size:16px;line-height:1.75;word-break:auto-phrase}
+
+/* くわしく読む（押すと開く） */
+.deep{margin-top:14px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.deep summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:12px 18px;font-weight:700;font-size:16px;line-height:1.55;color:var(--bt);word-break:auto-phrase}
+.deep summary::-webkit-details-marker{display:none}
+.deep summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+.deep[open] summary::after{margin-top:5px;transform:rotate(225deg)}
+.deep div{padding:0 18px 20px}
+.deep div div{padding:0}
+.deep h3{font-size:16.5px;margin-top:16px}
+.deep h3:first-child{margin-top:2px}
+.deep p,.deep li,.deep dd{font-size:16px;line-height:1.8}
+.deep p,.deep ol,.deep dl{margin-top:6px}
+.deep ol{counter-reset:n;display:grid;gap:8px}
+.deep li{counter-increment:n;display:grid;grid-template-columns:24px 1fr;gap:8px}
+.deep li::before{content:counter(n);width:24px;height:24px;margin-top:2px;border-radius:50%;background:var(--bl);color:var(--bt);font:600 14px/24px var(--fl);text-align:center}
+.deep ol+p{margin-top:12px}
+.pair{display:grid;gap:10px}
+.pair div{border-radius:14px;background:var(--page);padding:12px 14px!important}
+.pair dt{font-size:13.5px;font-weight:700;color:var(--mute);line-height:1.6}
+
+/* 休み方、決め方、ほかの方法 */
+.part{padding:64px 0 0}
+.part h2{font-size:clamp(23px,6.6vw,32px)}
+.part .sub{font-size:16.5px;margin-top:22px}
+.steps,.ways{display:grid;gap:10px;margin-top:22px}
+.sub+.steps{margin-top:12px}
+.steps li,.ways li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;padding:16px;border-radius:20px;background:var(--page)}
+.steps .ic,.ways .ic{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--bt);display:grid;place-items:center}
+.steps b,.ways b{display:block;text-wrap:balance;font-size:16.5px;line-height:1.6}
+.steps li span:not(.ic),.ways li span:not(.ic){display:block;font-size:15px;line-height:1.7;color:var(--ink2)}
+.part .two{display:grid;gap:12px;margin-top:22px}
+.two>div{padding:20px 20px 22px;border-radius:24px}
+.two .go{background:var(--pl)}.two .off{background:var(--bl)}
+.two h3{font-size:18px}
+.two .go h3{color:var(--pt)}.two .off h3{color:var(--bt)}
+.two ul{display:grid;gap:8px;margin-top:12px}
+.two li{position:relative;padding-left:20px;font-size:16px;line-height:1.65}
+.two li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
 
 /* 終わり: 先行登録（LP の最初の画面と同じ動き） */
-.join{padding:0 0 72px;text-align:center;overflow:hidden}
+.join{padding:24px 0 72px;text-align:center;overflow:hidden}
 .join h2{font-size:clamp(24px,7vw,34px)}
 .join .when{margin-top:10px;font-size:15px;color:var(--mute)}
 .join .btn{margin-top:26px;width:min(100%,360px)}
@@ -184,6 +250,12 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 @keyframes pkGlow{to{opacity:.35}}
 @keyframes pkGlowOff{from{opacity:.35}to{opacity:0}}
 
+.refs{padding:0 0 48px}
+.refs h2{font-size:16px}
+.refs ol{counter-reset:n;display:grid;gap:10px;margin-top:12px;font-size:13.5px;line-height:1.75;color:var(--mute)}
+.refs li{counter-increment:n;scroll-margin-top:90px}
+.refs li::before{content:"出典" counter(n) "　";font-weight:700}
+.refs a{color:var(--ink2)}
 footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px;color:var(--mute);line-height:1.8}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer p{flex-basis:100%}
@@ -203,10 +275,12 @@ footer a{color:var(--ink2);text-decoration:none}
  .film{width:236px;margin:40px auto;grid-area:1/2/3/3}
  .mv{grid-template-rows:1fr 1fr}.mv .say{align-self:end;padding-bottom:0}
  .st>.btn{margin:24px 0 0 40px;justify-self:start;align-self:start}
- .ways ul{grid-template-columns:repeat(4,1fr)}
+ .part{padding-top:88px}
+ .steps,.ways,.part .two{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
+ .dots i{--c:13px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}
- .scene *{animation:none!important}.s1 .cd:nth-child(n+2){display:none}
+ .scene *,.nine i{animation:none!important}.s1 .cd:nth-child(n+2){display:none}
  .js .pick:not(.on) *,.js .pick:not(.on) *::before,.pick *,.pick *::before{animation-duration:.01ms!important;animation-delay:0s!important;animation-play-state:running!important}
 }
