@@ -37,6 +37,7 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 .top .by{font-size:13.5px;color:var(--mute);line-height:1.6}
 .top h1{font-size:clamp(31px,9.4vw,50px);line-height:1.4;margin-top:14px}
 .top h1 small{display:block;margin-top:14px;font-size:clamp(17px,4.7vw,22px);font-weight:700;color:var(--ink2);line-height:1.6}
+.top .lead{text-wrap:balance;max-width:560px;margin:22px auto 0;font-size:16.5px;font-weight:500;color:var(--ink2)}
 .pickone{margin:36px auto 0;padding:24px 18px 18px;border-radius:28px;background:var(--page);max-width:560px}
 .pickone h2{font-size:18px}
 .pickone ul{display:grid;gap:10px;margin-top:16px}
@@ -55,7 +56,6 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 .sec h2{font-size:clamp(25px,7.2vw,34px);margin-top:10px}
 .nb{display:inline-block}
 .txt{margin-top:22px}
-.src{font-size:12.5px;color:var(--mute);margin-left:4px;white-space:nowrap}
 .tip{display:flex;gap:14px;margin-top:22px;padding:18px 18px 18px 16px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .tip .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pl);color:var(--pt);display:grid;place-items:center}
 .tip .ic svg{width:18px;height:18px;stroke-width:2.6}
@@ -136,14 +136,6 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 @keyframes hr{0%,40%{transform:none;fill:#f0527f}52%,94%{transform:translate(2.6px,0) rotate(10deg);fill:#c9ccd7}100%{transform:none;fill:#f0527f}}
 
 /* 数字で見せる: 約9割 */
-.nine{margin:30px auto 0}
-.nine div{display:flex;justify-content:center;gap:5px}
-.nine i{width:26px;animation:up .4s calc(.15s + var(--k) * .07s) both}
-.nine svg{display:block;width:100%;fill:var(--p)}
-.nine i:last-child svg{fill:var(--g2)}
-.nine figcaption{margin-top:14px;font-size:18px;font-weight:700;line-height:1.7}
-.nine figcaption b{font-size:28px;font-weight:900;color:var(--pt);margin:0 3px;line-height:1.2}
-.nine small,.dots small{display:block;text-wrap:balance;word-break:auto-phrase;margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--mute)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* 先に答え */
@@ -157,7 +149,7 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 .dots{margin-top:22px;padding:20px 16px 18px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;text-align:center}
 .dots figcaption,.dots small{grid-column:1/-1}
 .dots figcaption{font-weight:700;margin-bottom:16px;line-height:1.6}
-.dots small{margin-top:14px;text-wrap:balance}
+.dots small{display:block;margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--mute);text-wrap:balance}
 .dots i{--c:9px;display:block;position:relative;width:calc(var(--c) * 10);height:calc(var(--c) * 10);margin:0 auto 8px;background:radial-gradient(circle,var(--g2) 0 3px,transparent 3.5px) 0 0/var(--c) var(--c)}
 .dots i::before,.dots i::after{content:"";position:absolute;left:0;background:radial-gradient(circle,var(--p) 0 3.4px,transparent 3.9px) 0 0/var(--c) var(--c)}
 .dots i::before{top:0;width:100%;height:calc(var(--c) * var(--r))}
@@ -250,12 +242,6 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 @keyframes pkGlow{to{opacity:.35}}
 @keyframes pkGlowOff{from{opacity:.35}to{opacity:0}}
 
-.refs{padding:0 0 48px}
-.refs h2{font-size:16px}
-.refs ol{counter-reset:n;display:grid;gap:10px;margin-top:12px;font-size:13.5px;line-height:1.75;color:var(--mute)}
-.refs li{counter-increment:n;scroll-margin-top:90px}
-.refs li::before{content:"出典" counter(n) "　";font-weight:700}
-.refs a{color:var(--ink2)}
 footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px;color:var(--mute);line-height:1.8}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
 footer p{flex-basis:100%}
@@ -281,6 +267,6 @@ footer a{color:var(--ink2);text-decoration:none}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}
- .scene *,.nine i{animation:none!important}.s1 .cd:nth-child(n+2){display:none}
+ .scene *{animation:none!important}.s1 .cd:nth-child(n+2){display:none}
  .js .pick:not(.on) *,.js .pick:not(.on) *::before,.pick *,.pick *::before{animation-duration:.01ms!important;animation-delay:0s!important;animation-play-state:running!important}
 }
