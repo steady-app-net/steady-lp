@@ -1,7 +1,6 @@
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 section{padding:96px 0}
 h2{font-size:clamp(27px,4.2vw,42px);text-align:center;letter-spacing:.01em}
-.lead{margin:14px auto 0;max-width:34em;text-align:center;color:var(--ink2);font-size:17px;word-break:auto-phrase}
 br.sp{display:none}
 .tint{background:var(--page)}
 
@@ -62,7 +61,7 @@ br.sp{display:none}
 /* これまでと Steady */
 .vs{list-style:none;margin:48px auto 0;padding:0;max-width:860px;display:grid;gap:12px}
 .vs li{display:grid;grid-template-columns:1fr 1.15fr;border-radius:20px;overflow:hidden;background:var(--page)}
-.vs span,.vs b,summary,.voice{word-break:auto-phrase}
+.vs span,.vs b,summary{word-break:auto-phrase}
 .vs span,.vs b{padding:20px 24px;display:flex;align-items:center;line-height:1.6}
 .vs span{color:var(--mute);font-size:15px}
 .vs b{background:var(--pl);font-size:17px}
@@ -75,17 +74,9 @@ br.sp{display:none}
 .step:nth-of-type(even){grid-template-columns:320px 1fr}
 .step:nth-of-type(even) .shot{order:-1}
 .step .no{display:inline-block;font:600 88px/1 var(--fl);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-size:clamp(25px,3.2vw,33px);margin-top:12px}
-.step p{margin-top:14px;color:var(--ink2)}
-.voice{margin-top:18px;border-radius:18px;background:var(--bl);padding:14px 18px;font-size:15px;line-height:1.75;color:var(--ink)!important}
+.step h3{font-size:clamp(29px,3.8vw,42px);margin-top:12px}
 .shot{margin:0;border-radius:38px;padding:9px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(60,40,90,.45)}
 .shot img{display:block;width:100%;height:auto;border-radius:30px}
-
-/* 1週間 */
-.week{list-style:none;margin:48px auto 0;padding:0;max-width:960px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.week li{background:var(--page);border-radius:20px;padding:22px 20px;text-align:center}
-.week b{display:block;font-size:15px;color:var(--pt)}
-.week span{display:block;margin-top:4px;font-size:18px;font-weight:700}
 
 /* 料金 */
 .fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -122,15 +113,12 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
 @media(max-width:760px){
  br.sp{display:inline}section{padding:76px 0}
  .nav .links{display:none}.nav .btn{margin-left:auto}
- .lead{font-size:16px}
- .vs{margin-top:34px}.vs span,.vs b{padding:16px 14px}.vs span{font-size:13.5px}.vs b{font-size:15px}.vs .h span,.vs .h b{padding:0 14px}
+ .vs{margin-top:34px}.vs span,.vs b{padding:16px 14px}.vs span{font-size:14px}.vs b{font-size:16.5px}.vs .h span,.vs .h b{padding:0 14px}
  .step,.step:nth-of-type(even){grid-template-columns:1fr;gap:26px;margin-top:64px}
  .step:nth-of-type(even) .shot{order:0}
  .shot{width:min(78%,300px);margin:0 auto}
- .step .no{font-size:76px}
- .week{grid-template-columns:1fr;gap:8px;margin-top:32px}.week li{display:flex;align-items:center;gap:16px;text-align:left;padding:15px 20px}.week b{flex:0 0 5.5em}.week span{margin:0;font-size:16px}
+ .step{text-align:center}.step .no{font-size:76px}
  .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
- .note{text-align:left}
  footer img{flex-basis:100%;object-fit:contain;object-position:left}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
