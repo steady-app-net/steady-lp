@@ -1,0 +1,212 @@
+/* 記事（/column/）の見た目。色と字の決まりは LP・アプリと同じ。
+   白が土台、ピンクが主、ブルーは差し色。グラデーションは章の番号と「決める所」のボタンだけ。
+   灰色の面＝疲れる場面の絵、うすいピンクからブルーの面＝Steady の案内 */
+:root{color-scheme:light;
+ --p:#f0527f;--pt:#d63a68;--pl:#ffebf1;--pm:#ffc6d6;--b:#4fb6e6;--bt:#1b74a3;--bl:#e7f6fd;--bm:#bfe6f8;
+ --ink:#26262e;--ink2:#4b4b57;--mute:#6b6b78;--line:#ececf1;--page:#f6f6f9;
+ --g1:#e9eaf0;--g2:#d6d8e1;--g3:#b9bcc9;
+ --grad:linear-gradient(100deg,#d63a68 0%,#b04a93 50%,#2a8fc8 100%);
+ --f:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;--fl:"Outfit","Noto Sans JP",sans-serif;
+ --ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.85 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{list-style:none;padding:0}
+h1,h2,h3{line-height:1.45;font-weight:900}
+h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--pt);color:#fff;box-shadow:0 10px 22px -12px rgba(211,56,102,.9)}
+.btn.go{background:var(--grad);color:#fff;box-shadow:0 14px 28px -16px #b04a93}
+.bow{display:block;overflow:visible}
+
+/* 上の帯と、読み進んだ長さ */
+.nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.nav .in{max-width:1080px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.nav img{height:30px;width:auto;display:block}
+.nav .btn{min-height:40px;padding:0 20px;font-size:14px;opacity:0;visibility:hidden}
+.nav.on .btn{opacity:1;visibility:visible}
+.nav .bar{height:3px;background:var(--line)}
+.nav .bar i{display:block;height:100%;background:var(--pt);transform:scaleX(0);transform-origin:0 0}
+
+/* 最初の画面: 題と、いま疲れていることを選ぶ4つ */
+.top{padding:104px 0 56px;text-align:center}
+.top .by{font-size:13.5px;color:var(--mute);line-height:1.6}
+.top h1{font-size:clamp(31px,9.4vw,50px);line-height:1.4;margin-top:14px}
+.top h1 small{display:block;margin-top:14px;font-size:clamp(17px,4.7vw,22px);font-weight:700;color:var(--ink2);line-height:1.6}
+.pickone{margin:36px auto 0;padding:24px 18px 18px;border-radius:28px;background:var(--page);max-width:560px}
+.pickone h2{font-size:18px}
+.pickone ul{display:grid;gap:10px;margin-top:16px}
+.pickone a{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 18px 8px 12px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-weight:700;font-size:16px;line-height:1.5;text-align:left;text-decoration:none;transition:box-shadow .15s,transform .1s}
+.pickone a:hover{box-shadow:inset 0 0 0 1.5px var(--pt)}
+.pickone a:active{transform:scale(.985)}
+.pickone a::after,.more::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.pickone a::after{margin-left:auto;color:var(--g3);transform:rotate(135deg)}
+.pickone .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--pl);color:var(--pt);display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 場面ごとの章 */
+.sec{padding:56px 0 24px}
+.sec .no{display:block;font:600 64px/1 var(--fl);letter-spacing:-.02em;width:max-content;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec h2{font-size:clamp(25px,7.2vw,34px);margin-top:10px}
+.nb{display:inline-block}
+.sec .txt{margin-top:22px}
+.tip{display:flex;gap:14px;margin-top:22px;padding:18px 18px 18px 16px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tip .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pl);color:var(--pt);display:grid;place-items:center}
+.tip .ic svg{width:18px;height:18px;stroke-width:2.6}
+.tip b{display:block;font-size:13.5px;line-height:1.6;color:var(--pt)}
+.tip p{text-wrap:balance;font-weight:700;line-height:1.7;margin-top:2px}
+
+/* Steady の案内（各章の終わり） */
+.st{margin-top:28px;border-radius:30px;background:linear-gradient(160deg,var(--pl),#f3eff8 48%,var(--bl));overflow:hidden;display:grid}
+.st .say{padding:28px 24px 0}
+.st .lab{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:var(--bt)}
+.st h3{font-size:clamp(21px,6vw,26px);margin-top:10px}
+.st p{font-size:16px;margin-top:10px;color:var(--ink2)}
+.st .what{font-size:14px;color:var(--mute)}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:8px;color:var(--pt);font-weight:700;font-size:16px;text-decoration:none}
+.more:hover{text-decoration:underline;text-underline-offset:5px}
+.shot{align-self:end;width:min(82%,310px);margin:20px auto 0;padding:20px 14px 0;border-radius:26px 26px 0 0;background:#fff;box-shadow:0 0 0 1px rgba(24,24,40,.05),0 -14px 50px -22px rgba(60,40,90,.4)}
+.shot img{display:block;width:100%;height:auto}
+.st>.btn{margin:0 24px 28px}
+.film{width:min(72%,262px);margin:28px auto;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--line),0 30px 60px -28px rgba(60,40,90,.55);aspect-ratio:1/2}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* 疲れる場面の絵。画面に入っているあいだだけ動く */
+.scene{position:relative;height:250px;margin-top:22px;border-radius:28px;background:var(--page);overflow:hidden}
+.js .scene:not(.on) *{animation-play-state:paused!important}
+.chip{position:absolute;z-index:9;font-size:13px;font-weight:700;line-height:1;padding:9px 13px;border-radius:99px;background:#fff;color:var(--ink2);box-shadow:0 6px 16px -10px rgba(40,40,80,.6);white-space:nowrap}
+
+/* 1 写真を次々に見る */
+.s1 .cd{position:absolute;left:calc(50% - 72px);top:28px;width:144px;height:186px;border-radius:22px;background:var(--g1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 16px 28px -18px rgba(40,40,80,.55);overflow:hidden;animation:cd 3.2s linear infinite;animation-delay:calc(var(--k) * -.8s)}
+.s1 .cd svg{position:absolute;left:0;bottom:0;width:100%}
+.s1 .cd::after{content:"";position:absolute;left:14px;bottom:16px;width:58px;height:8px;border-radius:5px;background:rgba(255,255,255,.9);box-shadow:0 0 0 0 #fff}
+.s1 .cd:nth-child(2){background:#dfe3ec}.s1 .cd:nth-child(3){background:#ece6ec}.s1 .cd:nth-child(4){background:#e3e6e9}
+.s1 .chip{right:16px;top:16px}
+.s1 .chip b{font:600 17px/1 var(--fl);margin:0 2px}
+@keyframes cd{
+ 0%{z-index:1;opacity:0;transform:translateY(24px) scale(.84)}
+ 10%{opacity:1}25%{z-index:1;transform:translateY(24px) scale(.88)}
+ 26%{z-index:2}50%{z-index:2;transform:translateY(12px) scale(.94)}
+ 51%{z-index:3}60%,78%{z-index:4;opacity:1;transform:none}
+ 100%{z-index:4;opacity:0;transform:translate(-190px,14px) rotate(-16deg)}}
+
+/* 2 いいねが多すぎる、返ってこない */
+.s2{display:grid;grid-template-columns:1fr 1fr;background:none;gap:12px;border-radius:0}
+.s2 .half{position:relative;border-radius:28px;background:var(--page);overflow:hidden}
+.s2 .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:14px;font-weight:700;color:var(--ink2);line-height:1.4}
+.s2 svg{position:absolute;width:var(--w,44px);height:var(--w,44px)}
+.s2 .many svg{left:var(--x);top:var(--y);fill:var(--c,#f5b3c5);rotate:var(--r,0deg);animation:pop 4.8s infinite both;animation-delay:calc(var(--k) * .14s)}
+.s2 .many .chip{right:12px;top:12px;background:var(--pt);color:#fff;font:600 16px/1 var(--fl);padding:8px 12px}
+@keyframes pop{0%{opacity:0;transform:translateY(-70px) scale(.6)}8%{opacity:1;transform:translateY(5px) scale(1.06)}12%,90%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.s2 .none svg{left:calc(50% - 20px);bottom:62px;--w:40px;fill:none;stroke:var(--g3);stroke-width:1.8;opacity:0;animation:fly 4.8s infinite both;animation-delay:calc(var(--k) * 1.6s)}
+.s2 .none svg:first-child{opacity:1}
+@keyframes fly{0%{opacity:0;transform:translateY(16px) scale(.7)}8%{opacity:1;transform:none}20%{opacity:1;transform:none}62%{opacity:0;transform:translate(var(--dx,14px),-132px) scale(.72) rotate(var(--dr,12deg))}100%{opacity:0;transform:translate(var(--dx,14px),-132px)}}
+
+/* 3 やりとりが途切れる */
+.s3{height:272px;padding:20px 18px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.55}
+.s3 p{max-width:80%;padding:9px 15px;border-radius:18px;background:#fff;color:var(--ink2);animation:7s infinite both}
+.s3 p{align-self:flex-start}
+.s3 .me{align-self:flex-end;background:var(--g2);color:var(--ink)}
+.s3 p:nth-child(1){animation-name:c1}.s3 p:nth-child(2){animation-name:c2}.s3 p:nth-child(3){animation-name:c3}.s3 p:nth-child(4){animation-name:c4}
+.s3 .end{align-self:flex-end;font-size:13px;font-weight:700;color:var(--mute);animation:c5 7s infinite both}
+@keyframes c1{0%{opacity:0;transform:translateY(12px)}5%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes c2{0%,12%{opacity:0;transform:translateY(12px)}17%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes c3{0%,25%{opacity:0;transform:translateY(12px)}30%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes c4{0%,38%{opacity:0;transform:translateY(12px)}43%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes c5{0%,56%{opacity:0}62%,94%{opacity:1}100%{opacity:0}}
+
+/* 4 会ってから、違いに気づく */
+.s4 .who{position:absolute;bottom:0;width:112px;height:112px}
+.s4 .who.l{left:calc(26% - 56px)}.s4 .who.r{right:calc(26% - 56px)}
+.s4 .who svg{width:100%;height:100%;display:block}
+.s4 .say2{position:absolute;top:36px;width:42%;min-height:66px;display:grid;place-items:center;text-align:center;padding:10px 8px;border-radius:18px;background:#fff;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--ink);box-shadow:0 10px 20px -16px rgba(40,40,80,.6)}
+.s4 .say2::after{content:"";position:absolute;bottom:-6px;left:calc(50% - 7px);width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.s4 .say2.l{left:5%;animation:c2 6s infinite both}.s4 .say2.r{right:5%;animation:c3 6s infinite both}
+.s4 .hb{position:absolute;left:calc(50% - 23px);bottom:34px;width:46px;height:46px}
+.s4 .hb path{fill:#f2a9bd;transform-box:fill-box;transform-origin:50% 100%}
+.s4 .hb path:first-child{transform:translate(-2.6px,0) rotate(-10deg);animation:hl 6s infinite both}
+.s4 .hb path:last-child{transform:translate(2.6px,0) rotate(10deg);animation:hr 6s infinite both}
+@keyframes hl{0%,40%{transform:none;fill:#f0527f}52%,94%{transform:translate(-2.6px,0) rotate(-10deg);fill:#c9ccd7}100%{transform:none;fill:#f0527f}}
+@keyframes hr{0%,40%{transform:none;fill:#f0527f}52%,94%{transform:translate(2.6px,0) rotate(10deg);fill:#c9ccd7}100%{transform:none;fill:#f0527f}}
+
+/* ほかの方法: 4つを同じ重さで */
+.ways{padding:72px 0 40px}
+.ways h2{font-size:clamp(23px,6.6vw,32px);text-align:center}
+.ways ul{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.ways li{padding:20px 14px 20px;border-radius:22px;background:var(--page);text-align:center;line-height:1.55}
+.ways .ic{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:#fff;color:var(--bt);display:grid;place-items:center}
+.ways b{display:block;font-size:16px}
+.ways b{text-wrap:balance}
+.ways span{display:block;margin-top:5px;font-size:14px;color:var(--mute)}
+
+/* 終わり: 先行登録（LP の最初の画面と同じ動き） */
+.join{padding:0 0 72px;text-align:center;overflow:hidden}
+.join h2{font-size:clamp(24px,7vw,34px)}
+.join .when{margin-top:10px;font-size:15px;color:var(--mute)}
+.join .btn{margin-top:26px;width:min(100%,360px)}
+.join small{display:block;margin-top:14px;font-size:13.5px;color:var(--mute)}
+.pick{position:relative;width:390px;max-width:100vw;height:330px;left:50%;translate:-50% 0}
+.js .pick:not(.on) *,.js .pick:not(.on) *::before{animation-play-state:paused!important}
+.pick .pk{position:absolute;inset:0;transform-origin:50% 0}
+.pick .pk::before{content:"";position:absolute;left:calc(50% - 100px);top:150px;width:200px;height:140px;border-radius:50%;background:var(--grad);filter:blur(46px);opacity:0;animation:pkGlow .8s 1.2s forwards,pkGlowOff .5s 2.5s forwards}
+.pick i{--x:0px;--y:0px;--r:0deg;position:absolute;left:calc(50% - 64px);top:96px;width:128px;height:172px;border-radius:24px;background:radial-gradient(120% 80% at 30% 20%,var(--pl),var(--pm));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 22px 40px -24px rgba(40,40,80,.5);
+ animation:pkIn .6s calc(var(--k) * .08s) var(--ease) both,pkOut .6s .95s cubic-bezier(.5,0,.3,1) forwards,pkAway .5s 2.45s cubic-bezier(.5,0,.8,.4) forwards}
+.pick i:nth-child(1){--x:-104px;--y:26px;--r:-16deg;z-index:0}
+.pick i:nth-child(2){--x:-52px;--y:8px;--r:-8deg;z-index:1;background:radial-gradient(120% 80% at 30% 20%,var(--bl),var(--bm))}
+.pick i:nth-child(3){z-index:5}
+.pick i:nth-child(4){--x:52px;--y:8px;--r:8deg;z-index:3;background:linear-gradient(150deg,#f7b3c8,#a9d9f2)}
+.pick i:nth-child(5){--x:104px;--y:26px;--r:16deg;z-index:2;background:radial-gradient(120% 80% at 30% 20%,var(--bl),var(--bm))}
+.pick i.c1{animation:pkIn .6s calc(var(--k) * .08s) var(--ease) both,pkPick .65s .95s cubic-bezier(.3,1.3,.4,1) forwards,pkGone .45s 2.55s ease-out forwards}
+.pick i.c1::before{content:"";position:absolute;inset:0;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(24,24,40,.07),0 24px 40px -20px rgba(60,40,90,.45);animation:pkShow .4s .95s both}
+.pick i b{position:absolute;left:14px;right:14px;bottom:14px;height:44px;border-radius:14px;background:rgba(255,255,255,.55)}
+.pick i s{position:absolute;left:24px;bottom:38px;width:56px;height:8px;border-radius:5px;background:rgba(255,255,255,.95)}
+.pick i s+s{bottom:24px;width:36px;background:rgba(255,255,255,.8)}
+.pick i.c1 b{background:none}.pick i.c1 s{left:36px;bottom:26px;background:#e1e3ec}.pick i.c1 s+s{bottom:13px;background:#eceef4}
+.pick .pbow{position:absolute;left:calc(50% - 67px);top:84px;z-index:30;animation:pkShow 0s 1.4s both,pkLogo .6s 2.6s cubic-bezier(.3,1.3,.4,1) forwards}
+.pick .pbow path{stroke-dasharray:1;stroke-dashoffset:0;animation:bowDraw .75s 1.4s cubic-bezier(.55,0,.2,1) both}
+.pick .pbow path:nth-child(n+3){animation-duration:.45s;animation-delay:2.1s}
+.pick .plogo{position:absolute;left:0;right:0;top:158px;z-index:25;text-align:center}
+.pick .plogo b{display:block;font:600 76px/1 var(--fl);color:var(--ink)}
+.pick .plogo b span{display:inline-block;animation:pkLetter .5s calc(2.85s + var(--k) * .05s) cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes bowDraw{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes pkIn{from{opacity:0;transform:translate(calc(var(--x) * .3),calc(var(--y) + 160px))}to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes pkOut{from{transform:translate(var(--x),var(--y)) rotate(var(--r))}to{opacity:.5;transform:translate(calc(var(--x) * 1.42),calc(var(--y) + 34px)) rotate(calc(var(--r) * 1.4)) scale(.86)}}
+@keyframes pkPick{0%{z-index:20;transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{z-index:20;transform:translate(0,-26px) rotate(0deg) scale(1.22)}}
+@keyframes pkAway{from{opacity:.5;transform:translate(calc(var(--x) * 1.42),calc(var(--y) + 34px)) rotate(calc(var(--r) * 1.4)) scale(.86)}to{opacity:0;transform:translate(calc(var(--x) * 1.9),calc(var(--y) + 70px)) rotate(calc(var(--r) * 1.9)) scale(.8)}}
+@keyframes pkGone{from{opacity:1;transform:translate(0,-26px) scale(1.22)}to{opacity:0;transform:translate(0,-26px) scale(1.42)}}
+@keyframes pkLogo{from{transform:none}to{transform:translateY(-32px) scale(.866)}}
+@keyframes pkLetter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pkShow{from{opacity:0}}
+@keyframes pkGlow{to{opacity:.35}}
+@keyframes pkGlowOff{from{opacity:.35}to{opacity:0}}
+
+footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px;color:var(--mute);line-height:1.8}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer p{flex-basis:100%}
+footer .age{font-weight:700;color:var(--ink2)}
+footer a{color:var(--ink2);text-decoration:none}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(min-width:700px){
+ .top{padding-top:136px}
+ .sec{padding-top:80px}
+ .scene{height:280px}
+ .st{grid-template-columns:1fr 1fr;gap:12px;min-height:400px}
+ .st .say{padding:44px 0 40px 40px;align-self:center}
+ .shot{width:88%;margin:44px auto 0 0}
+ .film{width:236px;margin:40px auto;grid-area:1/2/3/3}
+ .mv{grid-template-rows:1fr 1fr}.mv .say{align-self:end;padding-bottom:0}
+ .st>.btn{margin:24px 0 0 40px;justify-self:start;align-self:start}
+ .ways ul{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}
+ .scene *{animation:none!important}.s1 .cd:nth-child(n+2){display:none}
+ .js .pick:not(.on) *,.js .pick:not(.on) *::before,.pick *,.pick *::before{animation-duration:.01ms!important;animation-delay:0s!important;animation-play-state:running!important}
+}
