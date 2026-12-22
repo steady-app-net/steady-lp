@@ -70,13 +70,13 @@ br.sp{display:none}
 .vs .h b{color:var(--pt)}
 
 /* 使い方: 章の扉の番号と、アプリの画面 */
-.step{display:grid;grid-template-columns:1fr 320px;gap:72px;align-items:center;max-width:860px;margin:72px auto 0}
-.step:nth-of-type(even){grid-template-columns:320px 1fr}
+.step{display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center;max-width:860px;margin:72px auto 0}
+.step:nth-of-type(even){grid-template-columns:400px 1fr}
 .step:nth-of-type(even) .shot{order:-1}
 .step .no{display:inline-block;font:600 88px/1 var(--fl);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .step h3{font-size:clamp(29px,3.8vw,42px);margin-top:12px}
-.shot{margin:0;border-radius:38px;padding:9px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(60,40,90,.45)}
-.shot img{display:block;width:100%;height:auto;border-radius:30px}
+.shot{margin:0;border-radius:30px;padding:18px 14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(60,40,90,.45)}
+.shot img{display:block;width:100%;height:auto}
 
 /* 料金 */
 .fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -116,7 +116,7 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
  .vs{margin-top:34px}.vs span,.vs b{padding:16px 14px}.vs span{font-size:14px}.vs b{font-size:16.5px}.vs .h span,.vs .h b{padding:0 14px}
  .step,.step:nth-of-type(even){grid-template-columns:1fr;gap:26px;margin-top:64px}
  .step:nth-of-type(even) .shot{order:0}
- .shot{width:min(78%,300px);margin:0 auto}
+ .shot{width:min(100%,360px);margin:0 auto}
  .step{text-align:center}.step .no{font-size:76px}
  .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
  footer img{flex-basis:100%;object-fit:contain;object-position:left}
