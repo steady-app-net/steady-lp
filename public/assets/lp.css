@@ -78,6 +78,9 @@ br.sp{display:none}
 .shot{margin:0;border-radius:30px;padding:18px 14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(60,40,90,.45)}
 .shot img{display:block;width:100%;height:auto}
 
+/* 章の区切り */
+.part{width:max-content;margin:0 auto 18px;padding:8px 18px;border-radius:99px;background:#e7f6fd;color:#1b74a3;font-size:15px;font-weight:700}
+
 /* お付き合いのあと */
 .mh{margin-top:80px}
 .moment{margin:0 auto;width:min(100%,400px)}
@@ -126,7 +129,7 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
  .step:nth-of-type(even) .shot{order:0}
  .shot{width:min(100%,360px);margin:0 auto}
  .step{text-align:center}.step .no{font-size:76px}.step h3{font-size:clamp(23px,7.4vw,30px)}
- .days h2{font-size:clamp(19px,6vw,28px)}
+ #how h2,.days h2{font-size:clamp(19px,6vw,28px)}
  .days .two{grid-template-columns:1fr;gap:56px;margin-top:44px}
  .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
  footer img{flex-basis:100%;object-fit:contain;object-position:left}
