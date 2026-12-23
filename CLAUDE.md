@@ -18,4 +18,6 @@
 3. `python3 -I /mnt/project-files/steady-design/check_css.py public` と `NODE_PATH=$(npm root -g) node /mnt/project-files/steady-design/check_screens.cjs 開いたページのURL` を流す。変えた所の「直す」を 0 にする。
 4. プルリクエストの説明に、変えた画面の一覧と、確認の結果を書く。
 
+ルールどおりに作ると違和感が残る所は、そのまま出さず、ルールどおりの形と変えた形を画面の絵で並べて提案する。採用された形で、ルールも直す。
+
 ルールを読めない環境では、見た目を変える前に、読めないことを依頼した人に伝える。
