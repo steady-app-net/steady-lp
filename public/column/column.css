@@ -2,7 +2,7 @@
    白が土台、ピンクが主、ブルーは差し色。グラデーションは章の番号と「決める所」のボタンだけ。
    灰色の面＝疲れる場面の絵、うすいピンクからブルーの面＝Steady の案内 */
 :root{color-scheme:light;
- --p:#f0527f;--pt:#d63a68;--pl:#ffebf1;--pm:#ffc6d6;--b:#4fb6e6;--bt:#1b74a3;--bl:#e7f6fd;--bm:#bfe6f8;
+ --p:#f0527f;--pt:#d63a68;--pd:#c42d5a;--pl:#ffebf1;--pm:#ffc6d6;--b:#4fb6e6;--bt:#1b74a3;--bl:#e7f6fd;--bm:#bfe6f8;
  --ink:#26262e;--ink2:#4b4b57;--mute:#6b6b78;--line:#ececf1;--page:#f6f6f9;
  --g1:#e9eaf0;--g2:#d6d8e1;--g3:#b9bcc9;
  --grad:linear-gradient(100deg,#d63a68 0%,#b04a93 50%,#2a8fc8 100%);
@@ -26,6 +26,7 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 /* 上の帯と、読み進んだ長さ */
 .nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
 .nav .in{max-width:1080px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.nav a:has(img){display:flex;align-items:center;min-height:44px}
 .nav img{height:30px;width:auto;display:block}
 .nav .btn{min-height:40px;padding:0 20px;font-size:14px;opacity:0;visibility:hidden}
 .nav.on .btn{opacity:1;visibility:visible}
@@ -196,7 +197,7 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 .two>div{padding:20px 20px 22px;border-radius:24px}
 .two .go{background:var(--pl)}.two .off{background:var(--bl)}
 .two h3{font-size:18px}
-.two .go h3{color:var(--pt)}.two .off h3{color:var(--bt)}
+.two .go h3{color:var(--pd)}.two .off h3{color:var(--bt)}
 .two ul{display:grid;gap:8px;margin-top:12px}
 .two li{position:relative;padding-left:20px;font-size:16px;line-height:1.65}
 .two li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
@@ -285,7 +286,7 @@ h1,h2,h3,p,li,.pickone a{word-break:auto-phrase}
 .three{display:grid;gap:8px;margin-top:18px}
 .three li{display:grid;grid-template-columns:116px 1fr;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:var(--page);font-size:15.5px;line-height:1.6}
 .three b{font-size:15.5px}
-.three li:first-child b{color:var(--pt)}.three li:nth-child(2) b{color:var(--bt)}
+.three li:first-child b{color:var(--pd)}.three li:nth-child(2) b{color:var(--bt)}
 /* 重く見る順 */
 .bars{margin-top:22px;padding:20px 18px 18px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .bars figcaption{font-weight:700;line-height:1.6}
