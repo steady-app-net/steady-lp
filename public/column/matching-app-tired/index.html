@@ -25,6 +25,7 @@
 {"@context":"https://schema.org","@type":"Article","headline":"マッチングアプリに疲れた30代へ。疲れる4つの原因と、今日からできる対処法","mainEntityOfPage":"https://steady-app.net/column/matching-app-tired/","author":{"@type":"Organization","name":"Steady 運営事務局","url":"https://steady-app.net/"},"publisher":{"@type":"Organization","name":"Steady"}}
 </script>
 <script>document.documentElement.classList.add('js')</script>
+<script src="../column.js" defer></script>
 </head>
 <body>
 
@@ -110,7 +111,7 @@
       <div><i style="--r:5;--k:0"></i><b>1つ</b></div>
       <div><i style="--r:1;--k:3"></i><b>3つ</b></div>
       <div><i style="--r:0;--k:3"></i><b>5つ</b></div>
-      <small>丸1つを1人とした、計算上の例です。</small>
+      <small>1つにつき半分の方が当てはまると考えた、計算上の例です。丸1つが1人です。</small>
     </figure>
     <div class="tip"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>今日からできること</b><p>譲れないことを3つまで書き出して、当てはまる方だけを見る</p></div></div>
     <details class="deep">
@@ -216,6 +217,17 @@
   </div>
 </section>
 
+<section class="part" id="next">
+  <div class="wrap">
+    <h2>ほかの記事</h2>
+      <ul class="more-a">
+        <li><a href="../before-dating/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h6.5A2.5 2.5 0 0 1 15 6.5v3a2.5 2.5 0 0 1-2.5 2.5H8L5 14.5V12a2.5 2.5 0 0 1-1.5-2.5z"/><path d="M18 9a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-1.5 2.3v2.7L16 17h-4a2.5 2.5 0 0 1-2.4-1.8"/></svg></span><span><b>付き合う前に話しておきたい9つのこと</b><small>聞き方の例と、答えが違ったときの話し方</small></span></a></li>
+        <li><a href="../how-steady-chooses/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.5C10 7.5 4 6.5 4 10c0 3.4 5.3 3.6 8 1.5zM12 11.5c2-4 8-5 8-1.5 0 3.4-5.3 3.6-8 1.5zM12 11.7c-1.2 2.4-2.9 5-4.3 7.3M12 11.7c1.2 2.4 2.9 5 4.3 7.3"/></svg></span><span><b>Steadyは、どうやって合う方を選んでいますか？</b><small>ご紹介する方が決まるまでの流れ</small></span></a></li>
+      </ul>
+    <a class="more" href="../">記事の一覧を見る</a>
+  </div>
+</section>
+
 <section class="join" data-steady>
   <div class="pick" id="pick" role="img" aria-label="Steady"><div class="pk"><i style="--k:0"><b></b><s></s><s></s></i><i style="--k:1"><b></b><s></s><s></s></i><i style="--k:2"><b></b><s></s><s></s></i><i class="c1" style="--k:3"><b></b><s></s><s></s></i><i style="--k:4"><b></b><s></s><s></s></i><div class="pbow"><svg class="bow" width="134" height="105" viewBox="0 0 161 126" aria-hidden="true"><g transform="translate(-19.5 -30.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"><path pathLength="1" stroke="#f0527f" d="M100 80 C82 48, 34 38, 34 66 C34 94, 78 96, 100 80"/><path pathLength="1" stroke="#4fb6e6" d="M100 80 C118 48, 166 38, 166 66 C166 94, 122 96, 100 80"/><path pathLength="1" stroke="#f0527f" d="M100 82 C90 102, 76 124, 64 142"/><path pathLength="1" stroke="#4fb6e6" d="M100 82 C110 102, 124 124, 136 142"/></g></svg></div><div class="plogo"><b><span style="--k:0">S</span><span style="--k:1">t</span><span style="--k:2">e</span><span style="--k:3">a</span><span style="--k:4">d</span><span style="--k:5">y</span></b></div></div></div>
   <div class="wrap">
@@ -241,27 +253,5 @@
   <g id="bow" transform="translate(-19.5 -30.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"><path stroke="#f0527f" d="M100 80 C82 48, 34 38, 34 66 C34 94, 78 96, 100 80"/><path stroke="#4fb6e6" d="M100 80 C118 48, 166 38, 166 66 C166 94, 122 96, 100 80"/><path stroke="#f0527f" d="M100 82 C90 102, 76 124, 64 142"/><path stroke="#4fb6e6" d="M100 82 C110 102, 124 124, 136 142"/></g>
   <path id="ht" d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z"/>
 </defs></svg>
-
-<script>
-const nav = document.getElementById('nav'), bar = document.getElementById('bar'), $$ = q => document.querySelectorAll(q);
-const paint = () => { nav.classList.toggle('on', scrollY > innerHeight * .6); bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`; };
-addEventListener('scroll', paint, { passive: true }); paint();
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-// 画面に入ったら一度だけ動くもの
-const once = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.id === 'pick' ? 'on' : 'in'); once.unobserve(e.target); } }), { threshold: .15 });
-$$('.rv').forEach(el => once.observe(el)); once.observe(document.getElementById('pick'));
-
-// 絵と動画は、画面に入っているあいだだけ動かす
-const live = new IntersectionObserver(es => es.forEach(({ target: t, isIntersecting: on }) => {
-  if (t.tagName === 'VIDEO') { if (calm) t.controls = true; else if (on) t.play().catch(() => { t.controls = true; }); else t.pause(); }
-  else t.classList.toggle('on', on);
-}), { threshold: .35 });
-$$('.scene, video').forEach(el => live.observe(el));
-
-// 写真が1枚流れるたびに、人数を1つ増やす
-const cnt = document.getElementById('cnt'); let n = 47;
-$$('.s1 .cd').forEach(c => c.addEventListener('animationiteration', () => { cnt.textContent = n = n > 98 ? 47 : n + 1; }));
-</script>
 </body>
 </html>
