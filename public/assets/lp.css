@@ -76,7 +76,8 @@ br.sp{display:none}
 .ba h4{margin:8px 0 0;font-size:clamp(26px,3vw,32px);font-weight:900;line-height:1.45}
 .ba .art{margin:0;align-self:center}
 .ba .art.gd{align-self:end}
-.ba .art img{width:100%}
+.ba .art img,.ba .art svg{display:block;width:100%;height:auto}
+.ba .art text{font-family:var(--f)}.ba .art .o{font-family:var(--fl)}
 
 /* 料金 */
 .fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}

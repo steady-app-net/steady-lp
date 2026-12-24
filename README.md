@@ -8,10 +8,22 @@ https://steady-app.net で公開しているページ（静的HTML）と、先�
 - `public/index.html` … LP。見た目は `assets/steady.css`（色とボタン。アプリの Steady 2.0 と同じ決まり）と `assets/lp.css`
 - `public/join/` … 先行登録の画面。中身は `assets/join.js` と `assets/join.css`
 - `public/privacy.html` … プライバシーポリシー
-- `public/img/was-1〜6.svg`、`now-1〜6.svg` … 6つの場面の絵。was が「今まで」の小さな灰色の絵、now が「これから」の二人の絵。絵の中の文字は線の形にしてあるので、文字を変えるときは作り直す
+- `public/img/was-1〜6.svg`、`now-1〜6.svg` … 6つの場面の絵。was が「今まで」の小さな灰色の絵、now が「これから」の二人の絵
+- `public/assets/lp-art.js` … 「これから」の6つの絵を、画面に入ったときに動かす
 - `netlify/functions/register.mjs` … 先行登録の受け口（`/api/register`）。Google フォームに送り、回答シートに1行増える
 
 以前の `source/build3.py` での生成はやめました。HTML を直接直してください（前の版は git の履歴にあります）。
+
+## 6つの場面の絵
+
+「これから」の絵は、半分ほど画面に入ると動き出し、3〜4秒で止まります。動きは `public/assets/lp-art.js` に書いてあります。
+`now-1〜6.svg` は、動き終わった形と同じ絵です。動きを減らす設定の端末と、JavaScript が動かない所では、この絵がそのまま出ます。
+
+絵を直すときは、両方をそろえます。
+
+1. `lp-art.js` の場面を直す。
+2. `now-1〜6.svg` を作り直す。絵の中の文字は線の形にしてあるので、文字を直したときも作り直す。道具は、プロジェクトの共有フォルダの `steady-lp/1224-futari-no-e/作り/` にある。
+3. 絵の縦と横の比（`vb`）を変えたら、`index.html` の `width` と `height` も同じ比にする。
 
 ## 折り返しの印
 
