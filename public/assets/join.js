@@ -1,7 +1,7 @@
 // 先行登録。4画面（あなたのこと → 相手探し → Steadyのこと → 連絡先）。
 // 答えは /api/register（netlify/functions/register.mjs）が受け取り、Google フォームの回答シートに入れる。
 // 選択肢の文字は Google フォームと同じにしておくこと（違うとシートに入らない）。
-// 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しに対応していないため）。画面にも、送る答えにも出ない。
+// 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しにまだ対応していないため）。画面にも、送る答えにも出ない。
 const REF = window.STEADY_REF || '';
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd4VJaqeiobR5chhTn4zLf7Yb9ho35Qh_Tz_t3ZA-iA3ZGprQ/viewform';
 const PAGES = [

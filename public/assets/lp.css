@@ -2,7 +2,7 @@
 section{padding:96px 0}
 h2{font-size:clamp(23px,7vw,28px);text-align:center;letter-spacing:.01em}
 br.sp{display:none}
-/* iPhone は文節での折り返しに対応していないので、2行になることがある文は、折り返してよい所に <wbr> を入れる */
+/* iPhone は文節での折り返しにまだ対応していないので、2行になることがある文は、折り返してよい所に <wbr> を入れる */
 .when,.ba .y,.fee .n,summary,details p{word-break:keep-all;overflow-wrap:anywhere}
 .tint{background:var(--page)}
 
