@@ -313,3 +313,14 @@ footer a{color:var(--ink2);text-decoration:none}
  .js .bars.rv i{transform:none;transition:none}
  .js .pick:not(.on) *,.js .pick:not(.on) *::before,.pick *,.pick *::before{animation-duration:.01ms!important;animation-delay:0s!important;animation-play-state:running!important}
 }
+
+/* 運営メンバーの体験（うすいブルーの面）。利用者の声ではないので、札と下の一行で、誰の話かを言う */
+.own{margin-top:22px;padding:18px 18px 20px;border-radius:20px;background:var(--bl)}
+.own .tg,.res .tg{background:#fff;color:var(--bt)}
+.own p+p{margin-top:12px;line-height:1.8}
+.own p.by,.deep p.src{margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink2)}
+/* 押すと開く説明の中に置く、研究の紹介。場面の話には置かない */
+.deep .res{margin-top:14px;padding:16px 16px 18px;border-radius:18px;background:var(--bl)}
+.deep .res p+p{margin-top:10px}
+.deep .res+h3{margin-top:20px}
+.part .deep{margin-top:22px}
