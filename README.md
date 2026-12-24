@@ -1,16 +1,19 @@
 # Steady LP
 
-https://steady-app.net で公開しているページ（静的HTML）と、先行登録の受け口です。
-`main` に入ると、Netlify（プロジェクト steady-app-net）が自動で公開します。
+https://steady-app.net で公開しているページ（静的HTML）と、先行登録の画面です。
+`main` に入ると、GitHub Actions（`.github/workflows/publish.yml`）が Firebase Hosting に公開します。
 
 ## 構成
 
 - `public/index.html` … LP。見た目は `assets/steady.css`（色とボタン。アプリの Steady 2.0 と同じ決まり）と `assets/lp.css`
 - `public/join/` … 先行登録の画面。中身は `assets/join.js` と `assets/join.css`
 - `public/privacy.html` … プライバシーポリシー
+- `public/404.html` … 無いアドレスを開いたときの画面
 - `public/img/was-1〜6.svg`、`now-1〜6.svg` … 6つの場面の絵。was が「今まで」の小さな灰色の絵、now が「これから」の二人の絵
 - `public/assets/lp-art.js` … 「これから」の6つの絵を、画面に入ったときに動かす
-- `netlify/functions/register.mjs` … 先行登録の受け口（`/api/register`）。Google フォームに送り、回答シートに1行増える
+- `public/assets/form.js` … 先行登録の答えを、ブラウザから Google フォームに直接送る。回答シートに1行増える
+- `scripts/check-form.mjs` … 画面と Google フォームが合っているかを確かめる（送信はしない）
+- `firebase.json` … 公開の設定。`scripts/setup-firebase.sh` … 公開の準備（最初の一度だけ）
 
 以前の `source/build3.py` での生成はやめました。HTML を直接直してください（前の版は git の履歴にあります）。
 
@@ -36,9 +39,11 @@ iPhone は、日本語を文節で折り返す指定（`word-break: auto-phrase`
 ## 先行登録と Google フォーム
 
 答えの保存先は、今までと同じ「Steady 先行登録（回答）」シートです。
-フォームの問いの題名や選択肢を変えると、シートに入らなくなります。変えるときは `register.mjs` の `Q` と `join.js` の `PAGES` も同じ文字に直してください。
+フォームの問いや選択肢を変えると、シートに入らなくなります。変えるときは `form.js` の `Q` と `join.js` の `PAGES` も同じ文字に直し、`node scripts/check-form.mjs` で確かめてください。同じ確認が、毎朝と公開の前に自動で動きます。
 
-「Steady で一番ひかれたところ」の1つ目の選択肢だけ、画面では「Steady が相手を選んでくれる」、フォームでは前の名前の「AI が相手を選んでくれる」です。フォームの選択肢が前の名前のうちは、`register.mjs` の `OLD` が前の名前に置きかえて送ります。フォームの選択肢を画面と同じ名前に直すと、その名前のまま送ります。
+ブラウザからは Google の返事の中身を読めません。電波が無いときなど、届かなかったことは画面で分かりますが、フォームの側で断られたことは分かりません。それを防ぐために、上の確認を流しています。
+
+「Steady で一番ひかれたところ」の1つ目の選択肢だけ、画面では「Steady が相手を選んでくれる」、フォームでは前の名前の「AI が相手を選んでくれる」です。`form.js` の `FORM_NAME` が前の名前に置きかえて送ります。フォームの選択肢を画面と同じ名前に直したら、`FORM_NAME` から消してください。
 
 ## 経路ごとのリンク
 

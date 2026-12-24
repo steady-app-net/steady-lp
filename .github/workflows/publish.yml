@@ -1,0 +1,43 @@
+# 先行登録の画面が、いまの Google フォームと合っているかを確かめ、main に入ったら Firebase Hosting に公開する。
+#   確かめるのは、プルリクエスト、main に入ったとき、毎朝7時台（日本時間）。合わなくなると、GitHub から失敗のメールが届く。
+#   公開は、リポジトリの変数 FIREBASE_PROJECT・GCP_PROVIDER・GCP_ACCOUNT がそろってから動く（scripts/setup-firebase.sh が出す値）。
+name: publish
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/check-form.mjs
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule' && vars.FIREBASE_PROJECT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # 鍵を置かずに、GitHub から Google Cloud に入るため
+    concurrency: publish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ vars.FIREBASE_PROJECT }}
+          workload_identity_provider: ${{ vars.GCP_PROVIDER }}
+          service_account: ${{ vars.GCP_ACCOUNT }}
+      - run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project "$PROJECT" --non-interactive
+        env:
+          PROJECT: ${{ vars.FIREBASE_PROJECT }}
