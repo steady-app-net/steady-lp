@@ -69,13 +69,17 @@ function draw() {
   app.querySelector('.skip')?.addEventListener('click', () => go(PAGES.length - 1));
   sync(); scrollTo(0, 0);
 }
-function go(n) { page = n; history.pushState({ page }, ''); draw(); app.querySelector('h1').focus({ preventScroll: true }); }
+// d は、この画面を開いてから「次へ」で進んだ回数。答えが消えたあとに、1枚目までまとめて戻るために覚えておく
+const depth = () => history.state?.d ?? 0;
+function go(n) { page = n; history.pushState({ page, d: depth() + 1 }, ''); draw(); app.querySelector('h1').focus({ preventScroll: true }); }
 // 戻る、進む。前の画面の答えがそろっていないとき（登録を終えたあとに戻ったときなど）は、そろっていない画面から始める
 addEventListener('popstate', e => {
   if (sending) return;
-  const to = e.state?.page ?? 0, gap = PAGES.findIndex((_, n) => !ready(n));
+  const to = e.state?.page ?? 0, d = e.state?.d ?? 0, gap = PAGES.findIndex((_, n) => !ready(n));
+  // 答えが消えているのに途中の画面へ戻ったときは、1枚目までまとめて戻る。「戻る」を何度押しても同じ画面、にしないため
+  if (gap >= 0 && gap < to && d > 0) { history.go(-d); return; }
   page = gap < 0 ? to : Math.min(to, gap);
-  if (page !== to) history.replaceState({ page }, '');
+  if (page !== to) history.replaceState({ page, d }, '');
   draw();
 });
 
@@ -93,12 +97,12 @@ async function send(f, sync) {
   }
 }
 function done() {
-  history.replaceState({ page: 0 }, '');
+  history.replaceState({ page: 0, d: depth() }, '');
   const mail = esc(mailFix(A.email));
   for (const k of Object.keys(A)) delete A[k];
   app.innerHTML = `<main class="done"><svg class="bow" width="134" height="105" viewBox="0 0 161 126" aria-hidden="true"><g transform="translate(-19.5 -30.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"><path pathLength="1" stroke="#f0527f" d="M100 80 C82 48, 34 38, 34 66 C34 94, 78 96, 100 80"/><path pathLength="1" stroke="#4fb6e6" d="M100 80 C118 48, 166 38, 166 66 C166 94, 122 96, 100 80"/><path pathLength="1" stroke="#f0527f" d="M100 82 C90 102, 76 124, 64 142"/><path pathLength="1" stroke="#4fb6e6" d="M100 82 C110 102, 124 124, 136 142"/></g></svg>
     <h1 tabindex="-1">ご登録ありがとうございます</h1><p>サービスが始まるときに、<br><b>${mail}</b>&nbsp;に<br>ご案内をお送りします。</p><a class="btn ghost" href="/">トップへ戻る</a></main>`;
   scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true });
 }
-history.replaceState({ page: 0 }, '');
+history.replaceState({ page: 0, d: depth() }, '');
 draw();
