@@ -2,7 +2,7 @@
 // 答えは form.js が Google フォームに送り、回答シートに入る。
 // 選択肢の文字は、form.js の Q と同じにしておくこと（違うと送れない）。
 // 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しにまだ対応していないため）。画面にも、送る答えにも出ない。
-import { FORM, mailOk, submit } from './form.js';
+import { FORM, mailFix, mailOk, submit } from './form.js';
 const REF = window.STEADY_REF || '';
 const PAGES = [
   { h: 'あなたのことを<br>教えてください', q: [
@@ -25,14 +25,15 @@ const A = {};
 let page = 0, sending = false;
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ready = () => {
-  const P = PAGES[page];
+const ready = (n = page) => {
+  const P = PAGES[n];
   return P.contact ? mailOk(A.email) && !!A.name?.trim() && A.adult && A.agree : P.q.every(q => !q.must || A[q.k]);
 };
 const show = s => s.replaceAll('|', '<wbr>'), plain = s => s.replaceAll('|', '');
 const opts = q => `<fieldset><legend>${show(q.t)}</legend><div class="opts ${q.c || ''}">${q.o.map(o => `<label class="opt"><input type="radio" name="${q.k}" value="${plain(o)}" ${A[q.k] === plain(o) ? 'checked' : ''}><span class="mk"></span><span>${show(o)}</span></label>`).join('')}</div></fieldset>`;
 const contact = () => `
-  <label class="field"><span class="lb">メールアドレス</span><input class="in" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="200" value="${esc(A.email)}"></label>
+  <label class="field"><span class="lb">メールアドレス</span><input class="in" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="200" aria-describedby="mail-err" value="${esc(A.email)}"></label>
+  <div id="mail-err" role="alert"></div>
   <label class="field"><span class="lb">お名前（ニックネームでも可）</span><input class="in" type="text" name="name" autocomplete="nickname" maxlength="60" value="${esc(A.name)}"></label>
   <div class="hp" aria-hidden="true"><label>記入しないでください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="checks">
@@ -55,12 +56,28 @@ function draw() {
   const sync = () => { b.disabled = sending || !ready(); };
   f.addEventListener('input', e => { const t = e.target; A[t.name] = t.type === 'checkbox' ? t.checked : t.value; sync(); });
   f.addEventListener('submit', e => { e.preventDefault(); if (!ready() || sending) return; last ? send(f, sync) : go(page + 1); });
+  // メールアドレスの形が違うときは、入力を終えた所で伝える（「登録する」が薄いままの理由になる）
+  const mail = f.querySelector('[name=email]'), mailErr = f.querySelector('#mail-err');
+  const tellMail = () => {
+    const bad = !!mail.value.trim() && !mailOk(mail.value);
+    mail.toggleAttribute('aria-invalid', bad);
+    mailErr.innerHTML = bad ? '<p class="err">メールアドレスに<wbr>間違いがないか、<wbr>ご確認ください。</p>' : '';
+  };
+  mail?.addEventListener('change', () => { mail.value = A.email = mailFix(mail.value); tellMail(); sync(); });
+  mail?.addEventListener('input', () => { if (mailErr.firstChild && mailOk(mail.value)) tellMail(); });
   app.querySelector('.back')?.addEventListener('click', () => history.back());
   app.querySelector('.skip')?.addEventListener('click', () => go(PAGES.length - 1));
   sync(); scrollTo(0, 0);
 }
 function go(n) { page = n; history.pushState({ page }, ''); draw(); app.querySelector('h1').focus({ preventScroll: true }); }
-addEventListener('popstate', e => { if (sending) return; page = e.state?.page ?? 0; draw(); });
+// 戻る、進む。前の画面の答えがそろっていないとき（登録を終えたあとに戻ったときなど）は、そろっていない画面から始める
+addEventListener('popstate', e => {
+  if (sending) return;
+  const to = e.state?.page ?? 0, gap = PAGES.findIndex((_, n) => !ready(n));
+  page = gap < 0 ? to : Math.min(to, gap);
+  if (page !== to) history.replaceState({ page }, '');
+  draw();
+});
 
 async function send(f, sync) {
   sending = true; sync();
@@ -77,7 +94,7 @@ async function send(f, sync) {
 }
 function done() {
   history.replaceState({ page: 0 }, '');
-  const mail = esc(A.email);
+  const mail = esc(mailFix(A.email));
   for (const k of Object.keys(A)) delete A[k];
   app.innerHTML = `<main class="done"><svg class="bow" width="134" height="105" viewBox="0 0 161 126" aria-hidden="true"><g transform="translate(-19.5 -30.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"><path pathLength="1" stroke="#f0527f" d="M100 80 C82 48, 34 38, 34 66 C34 94, 78 96, 100 80"/><path pathLength="1" stroke="#4fb6e6" d="M100 80 C118 48, 166 38, 166 66 C166 94, 122 96, 100 80"/><path pathLength="1" stroke="#f0527f" d="M100 82 C90 102, 76 124, 64 142"/><path pathLength="1" stroke="#4fb6e6" d="M100 82 C110 102, 124 124, 136 142"/></g></svg>
     <h1 tabindex="-1">ご登録ありがとうございます</h1><p>サービスが始まるときに、<br><b>${mail}</b>&nbsp;に<br>ご案内をお送りします。</p><a class="btn ghost" href="/">トップへ戻る</a></main>`;

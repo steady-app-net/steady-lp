@@ -7,7 +7,7 @@
   const go = location.pathname.match(/^\/go\/([^/]+)/)?.[1];
   let ref = clean(go || q.get('ref') || q.get('utm_source'));
   try { if (ref) sessionStorage.setItem('steady-ref', ref); else ref = clean(sessionStorage.getItem('steady-ref')); } catch { /* 保存できない端末では、URL だけで運ぶ */ }
-  if (go) history.replaceState(null, '', '/' + location.hash);
+  if (/^\/go(\/|$)/.test(location.pathname)) history.replaceState(null, '', '/' + location.hash);
   window.STEADY_REF = ref;
   if (ref) document.querySelectorAll('a[data-join]').forEach(a => { a.href = '/join/?ref=' + ref; });
 })();

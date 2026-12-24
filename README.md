@@ -8,6 +8,7 @@ https://steady-app.net で公開しているページ（静的HTML）と、先�
 - `public/index.html` … LP。見た目は `assets/steady.css`（色とボタン。アプリの Steady 2.0 と同じ決まり）と `assets/lp.css`
 - `public/join/` … 先行登録の画面。中身は `assets/join.js` と `assets/join.css`
 - `public/privacy.html` … プライバシーポリシー
+- `public/404.html` … 無いアドレスを開いたときの画面
 - `public/img/was-1〜6.svg`、`now-1〜6.svg` … 6つの場面の絵。was が「今まで」の小さな灰色の絵、now が「これから」の二人の絵
 - `public/assets/lp-art.js` … 「これから」の6つの絵を、画面に入ったときに動かす
 - `public/assets/form.js` … 先行登録の答えを、ブラウザから Google フォームに直接送る。回答シートに1行増える

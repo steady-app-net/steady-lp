@@ -23,11 +23,18 @@ export const FORM_NAME = { like: { 'Steady が相手を選んでくれる': 'AI 
 export const formName = (k, v) => FORM_NAME[k]?.[v] ?? v;
 
 const text = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '');
-export const mailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '');
+// メールアドレスを、送る形にそろえる。全角の文字は半角にし、間に入った空白は取る
+export const mailFix = v => text(v, 200).normalize('NFKC').replace(/\s/g, '');
+// 形が確かなものだけを通す。フォームに断られても画面では分からないので、厳しめにする
+// （@の前は、点で始まる、点で終わる、点が続くものを通さない。@の後は、英数字の名前を点でつないだ形だけ）
+export const mailOk = v => {
+  const m = mailFix(v);
+  return m.length <= 200 && /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(m);
+};
 
 // 答えを、フォームに送る形にする。足りない答えがあれば null
 export function toForm(b, ref = '') {
-  const email = text(b.email, 200), name = text(b.name, 60);
+  const email = mailFix(b.email), name = text(b.name, 60);
   if (!mailOk(email) || !name || b.adult !== true || b.agree !== true) return null;
   const p = new URLSearchParams({ emailAddress: email });
   const set = (k, v) => p.set('entry.' + Q[k].id, v);
