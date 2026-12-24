@@ -2,6 +2,8 @@
 section{padding:96px 0}
 h2{font-size:clamp(23px,7vw,28px);text-align:center;letter-spacing:.01em}
 br.sp{display:none}
+/* iPhone は文節での折り返しに対応していないので、2行になることがある文は、折り返してよい所に <wbr> を入れる */
+.when,.ba .y,.fee .n,summary,details p{word-break:keep-all;overflow-wrap:anywhere}
 .tint{background:var(--page)}
 
 /* 上の帯 */
@@ -9,8 +11,8 @@ br.sp{display:none}
 .nav.on{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:66px}
 .nav img{height:32px;width:auto;display:block}
-.nav .links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
-.nav .links a{color:var(--ink);text-decoration:none}
+.nav .links{display:flex;gap:6px;margin-left:auto;font-size:14px;font-weight:500}
+.nav .links a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);text-decoration:none}
 .nav .btn{min-height:42px;padding:0 20px;font-size:14px;opacity:0;pointer-events:none;visibility:hidden}
 .nav.on .btn{opacity:1;pointer-events:auto;visibility:visible}
 /* 最初の画面では真ん中のロゴと二重になるので、左上のロゴは下に進んでから出す */
@@ -58,36 +60,23 @@ br.sp{display:none}
 @keyframes pkGlowOff{from{opacity:.35}to{opacity:0}}
 @media(max-height:720px){.pick{height:264px}.pick .pk{transform:scale(.8)}.hero h1{margin-top:6px}.hero .btn{margin-top:24px}}
 
-/* これまでと Steady */
-.vs{list-style:none;margin:48px auto 0;padding:0;max-width:860px;display:grid;gap:12px}
-.vs li{display:grid;grid-template-columns:1fr 1.15fr;border-radius:20px;overflow:hidden;background:var(--page)}
-.vs span,.vs b,summary{word-break:auto-phrase}
-.vs span,.vs b{padding:20px 24px;display:flex;align-items:center;line-height:1.6}
-.vs span{color:var(--mute);font-size:15px}
-.vs b{background:var(--pl);font-size:17px}
-.vs .h{background:none;border-radius:0}
-.vs .h span,.vs .h b{padding:0 24px;background:none;font-size:14px;font-weight:700}
-.vs .h b{color:var(--pt)}
-
-/* 使い方: 章の扉の番号と、アプリの画面 */
-.step{display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center;max-width:860px;margin:72px auto 0}
-.step:nth-of-type(even){grid-template-columns:400px 1fr}
-.step:nth-of-type(even) .shot{order:-1}
-.step .no{display:inline-block;font:600 88px/1 var(--fl);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-size:clamp(28px,3.7vw,34px);margin-top:12px;text-wrap:balance}
-.shot{margin:0;border-radius:30px;padding:18px 14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(60,40,90,.45)}
-.shot img{display:block;width:100%;height:auto}
-
-/* 章の区切り */
-.part{width:max-content;margin:0 auto 18px;padding:8px 18px;border-radius:99px;background:#e7f6fd;color:#1b74a3;font-size:15px;font-weight:700}
-
-/* お付き合いのあと */
-.moment{margin:36px auto 0;width:min(100%,400px)}
-.moment img{mix-blend-mode:multiply;display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.days .three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:56px auto 0;align-items:start}
-.days .nth{text-align:center;color:var(--ink2);font-size:15px;font-weight:700;margin-bottom:4px}
-.days .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:860px;margin:56px auto 0;align-items:start}
-.days h3{font-size:clamp(19px,5.9vw,25px);text-align:center;margin-bottom:22px}
+/* 6つの場面: 「今まで」（灰色の帯）と「これから」（二人の絵）を、1つの面に並べる */
+.ph{display:flex;align-items:center;justify-content:center;gap:16px;margin:76px 0 0;font-size:22px}
+.ph::before,.ph::after{content:"";width:44px;height:2px;border-radius:2px;background:#c9cad4}
+.ba{max-width:960px;margin:28px auto 0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 34px 60px -44px rgba(60,40,90,.4);display:grid;grid-template-columns:1fr min(46%,420px)}
+.ba img{display:block;height:auto}
+.ba .tg{width:max-content;padding:4px 13px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.6}
+.ba .was{grid-column:1/3;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:18px;padding:12px 44px;background:var(--line)}
+.ba .was .tg{background:#fff;color:var(--mute)}
+.ba .was .x{font-size:17px;font-weight:700;line-height:1.55;color:var(--ink2)}
+.ba .was img{width:124px}
+.ba .now{padding:36px 0 36px 44px;align-self:center}
+.ba .now .tg{background:var(--pl);color:#c42d5a}
+.ba .now .y{margin-top:14px;font-size:16px;font-weight:500;line-height:1.75;color:var(--ink2)}
+.ba h4{margin:8px 0 0;font-size:clamp(26px,3vw,32px);font-weight:900;line-height:1.45}
+.ba .art{margin:0;align-self:center}
+.ba .art.gd{align-self:end}
+.ba .art img{width:100%}
 
 /* 料金 */
 .fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -124,16 +113,26 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
 @media(max-width:760px){
  br.sp{display:inline}section{padding:76px 0}
  .nav .links{display:none}.nav .btn{margin-left:auto}
- .vs{margin-top:34px}.vs span,.vs b{padding:16px 14px}.vs span{font-size:14px}.vs b{font-size:16.5px}.vs .h span,.vs .h b{padding:0 14px}
- .step,.step:nth-of-type(even){grid-template-columns:1fr;gap:26px;margin-top:64px}
- .step:nth-of-type(even) .shot{order:0}
- .shot{width:min(100%,360px);margin:0 auto}
- .step{text-align:center}.step .no{font-size:76px}.step h3{font-size:clamp(23px,7.4vw,30px)}
- #how h2,.days h2{font-size:clamp(19px,6vw,28px)}
- .days .three{grid-template-columns:1fr;gap:48px;margin-top:40px}
- .days .two{grid-template-columns:1fr;gap:56px;margin-top:44px}
+ .ph{margin-top:60px;font-size:20px;gap:14px}.ph::before,.ph::after{width:32px}
+ .ba{display:block;max-width:440px;margin-top:20px}
+ .ba .was{grid-template-columns:1fr auto;column-gap:10px;padding:16px 16px 16px 20px}
+ .ba .was .tg{grid-area:1/1;align-self:end}
+ .ba .was .x{grid-area:2/1;align-self:start;margin-top:8px;font-size:16px}
+ .ba .was img{grid-area:1/2/3;width:108px}
+ .ba .now{padding:22px 20px 12px}
+ .ba .now .y{margin-top:12px}
+ .ba h4{margin-top:6px;font-size:clamp(19px,6.35vw,27px)}
  .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
  footer img{flex-basis:100%;object-fit:contain;object-position:left}
+}
+@media(max-width:380px){
+ .ba .was{column-gap:8px;padding:14px 14px 14px 18px}.ba .was img{width:90px}
+ .ba .now{padding:20px 18px 10px}.ba .now .y{font-size:15px}
+}
+@media(max-width:350px){
+ .ba .was{column-gap:6px;padding-right:12px}.ba .was img{width:64px}.ba .was .x{font-size:15px}
+ .ba .now .y br{display:none}.ba h4{font-size:5.9vw}
+ .hero h1{font-size:8.4vw}.fee .v{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(min-width:700px){h2{font-size:clamp(28px,4.2vw,42px)}}

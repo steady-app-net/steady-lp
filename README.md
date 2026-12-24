@@ -8,10 +8,18 @@ https://steady-app.net で公開しているページ（静的HTML）と、先�
 - `public/index.html` … LP。見た目は `assets/steady.css`（色とボタン。アプリの Steady 2.0 と同じ決まり）と `assets/lp.css`
 - `public/join/` … 先行登録の画面。中身は `assets/join.js` と `assets/join.css`
 - `public/privacy.html` … プライバシーポリシー
-- `public/img/app-*.webp` … お試し版（steady-mvp）の画面。アプリの見た目を変えたら撮り直す
+- `public/img/was-1〜6.svg`、`now-1〜6.svg` … 6つの場面の絵。was が「今まで」の小さな灰色の絵、now が「これから」の二人の絵。絵の中の文字は線の形にしてあるので、文字を変えるときは作り直す
 - `netlify/functions/register.mjs` … 先行登録の受け口（`/api/register`）。Google フォームに送り、回答シートに1行増える
 
 以前の `source/build3.py` での生成はやめました。HTML を直接直してください（前の版は git の履歴にあります）。
+
+## 折り返しの印
+
+iPhone は、日本語を文節で折り返す指定（`word-break: auto-phrase`）に対応していません。そのままだと「ありま／す。」のように、文字の途中で行が変わります。
+2行になることがある文は、折り返してよい所に印を入れます。
+
+- `public/index.html` … `<wbr>` を入れる。効くのは `lp.css` のはじめにある `word-break:keep-all` の行に書いた所だけ
+- `public/assets/join.js` … 問いと選択肢の文に `|` を入れる。画面にも、送る答えにも出ない
 
 ## 先行登録と Google フォーム
 
