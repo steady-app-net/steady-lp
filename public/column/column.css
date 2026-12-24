@@ -133,6 +133,9 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .deep ol+p{margin-top:12px}
 .pair{display:grid;gap:10px}
 .pair div{border-radius:14px;background:var(--page);padding:12px 14px!important}
+.deep dd ul{display:grid;gap:4px;margin:6px 0}
+.deep dd li{display:block;position:relative;padding-left:18px;line-height:1.65}
+.deep dd li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;margin:0;border-radius:50%;background:var(--bt);opacity:.45}
 .pair dt{font-size:13.5px;font-weight:700;color:var(--mute);line-height:1.6}
 
 /* 休み方、決め方、ほかの方法 */

@@ -182,9 +182,9 @@
   } });
 
   // ==== 3本目: 選び方の場面 ====
-  // 登録のときに、考え方や暮らし方を伺う。見えない印がつく答えもある
+  // 登録のときに、考え方や暮らし方を伺う。鍵は、ご紹介のときに相手に見せない答え（家の最寄り駅と、お相手への希望）
   scene('listen', { vb: '86 664 848 792', dur: 3.6, from: .35, f(u) {
-    const L = [[250, 760, home(W)], [770, 760, child(M), 1], [190, 1080, coin('#f5b942'), 1], [830, 1080, cafe('#c98f6b')], [330, 1364, mount()], [690, 1364, heart(W), 1]];
+    const L = [[250, 760, home(W), 1], [770, 760, child(M)], [190, 1080, coin('#f5b942')], [830, 1080, cafe('#c98f6b')], [330, 1364, mount()], [690, 1364, heart(W), 1]];
     return g(510, 1060, 1.6 * back(0, .4, u), 1, av('#f06e92')) + L.map(([x, y, ic, pv], i) => P(x, y + 5 * Math.sin(u * 2 + i) * (1 - ss(3, 3.6, u)), 1.25, .3 + i * .28, 99, u, chip(ic) + (pv ? g(48, 46, .5 * back(2.4 + i * .1, 2.8 + i * .1, u), 1, `<circle r="50" fill="#1b74a3"/><g transform="translate(0 -4) scale(.62)">${lock('#fff')}</g>`) : ''))).join('');
   } });
   // どの答えの方をご紹介してほしいかを選ぶ。選んだ答えの方だけに色がつく（問いと5つの答えは、アプリの登録の問い kodomo の文。数字は、その答えの方の人数の例）
@@ -207,7 +207,7 @@
   } });
 
   const DEFS = '<clipPath id="fu-ac"><circle r="112"/></clipPath><clipPath id="fu-sc"><rect x="402" y="40" width="216" height="450" rx="36"/></clipPath><clipPath id="fu-tc"><path d="M-400 0H1200V480H-400Z"/></clipPath>';
-  if (typeof module !== 'undefined') { module.exports = { S, DEFS, K: { g, st, av, heart, dots, HALF, R } }; return; }
+  if (typeof module !== 'undefined') { module.exports = { S, DEFS, K: { g, st, av, heart, dots, coin, wash, HALF, R } }; return; }
 
   // ---- ページの中で動かす。絵が見えているあいだだけ進める。くり返さない絵は最後の形で止まり、画面から出て戻ると、もう一度動く
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
