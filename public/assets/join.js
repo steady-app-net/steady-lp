@@ -1,9 +1,9 @@
 // 先行登録。4画面（あなたのこと → 相手探し → Steadyのこと → 連絡先）。
-// 答えは /api/register（netlify/functions/register.mjs）が受け取り、Google フォームの回答シートに入れる。
-// 選択肢の文字は Google フォームと同じにしておくこと（違うとシートに入らない）。
+// 答えは form.js が Google フォームに送り、回答シートに入る。
+// 選択肢の文字は、form.js の Q と同じにしておくこと（違うと送れない）。
 // 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しにまだ対応していないため）。画面にも、送る答えにも出ない。
+import { FORM, mailOk, submit } from './form.js';
 const REF = window.STEADY_REF || '';
-const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd4VJaqeiobR5chhTn4zLf7Yb9ho35Qh_Tz_t3ZA-iA3ZGprQ/viewform';
 const PAGES = [
   { h: 'あなたのことを<br>教えてください', q: [
     { k: 'gender', t: '性別', c: 'c3', must: true, o: ['女性', '男性', 'その他'] },
@@ -25,7 +25,6 @@ const A = {};
 let page = 0, sending = false;
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const mailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '');
 const ready = () => {
   const P = PAGES[page];
   return P.contact ? mailOk(A.email) && !!A.name?.trim() && A.adult && A.agree : P.q.every(q => !q.must || A[q.k]);
@@ -68,12 +67,11 @@ async function send(f, sync) {
   const b = f.querySelector('.bar .btn'), msg = f.querySelector('.msg');
   b.textContent = '送っています'; msg.innerHTML = '';
   try {
-    const r = await fetch('/api/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...A, ref: REF }) });
-    if (!r.ok) throw new Error(r.status);
+    await submit(A, REF);
     sending = false; done();
   } catch {
     sending = false; b.textContent = '登録する'; sync();
-    msg.innerHTML = `<p class="err">うまく送れませんでした。もう一度「登録する」を押してください。続くときは、<a href="${FORM}" target="_blank" rel="noopener">こちらのフォーム</a>からも登録できます。</p>`;
+    msg.innerHTML = `<p class="err">うまく送れませんでした。もう一度「登録する」を押してください。続くときは、<a href="${FORM}/viewform" target="_blank" rel="noopener">こちらのフォーム</a>からも登録できます。</p>`;
     msg.scrollIntoView({ block: 'center' });
   }
 }
