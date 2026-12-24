@@ -30,7 +30,7 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .nav .in{max-width:1080px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between}
 .nav a:has(img){display:flex;align-items:center;min-height:44px}
 .nav img{height:30px;width:auto;display:block}
-.nav .btn{min-height:40px;padding:0 20px;font-size:14px;opacity:0;visibility:hidden}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px;opacity:0;visibility:hidden}
 .nav.on .btn{opacity:1;visibility:visible}
 .nav .bar{height:3px;background:var(--line)}
 .nav .bar i{display:block;height:100%;background:var(--pt);transform:scaleX(0);transform-origin:0 0}
