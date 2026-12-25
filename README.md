@@ -13,9 +13,22 @@ https://steady-app.net で公開しているページ（静的HTML）と、先�
 - `public/assets/lp-art.js` … 「これから」の6つの絵を、画面に入ったときに動かす
 - `public/assets/form.js` … 先行登録の答えを、ブラウザから Google フォームに直接送る。回答シートに1行増える
 - `scripts/check-form.mjs` … 画面と Google フォームが合っているかを確かめる（送信はしない）
-- `firebase.json` … 公開の設定。`scripts/setup-firebase.sh` … 公開の準備（最初の一度だけ）
+- `firebase.json` … 公開の設定
+- `.github/firebase.env` … Firebase に置く時に使う値（秘密の値ではない）。空のあいだは、`main` に入れても公開されない
+- `scripts/setup-firebase.sh`、`scripts/firebase-hosting.mjs` … 公開の準備（最初の一度だけ）
+- `scripts/check-published.mjs` … 公開したページが、ここのファイルと同じかを、1つずつ開いて確かめる
 
 以前の `source/build3.py` での生成はやめました。HTML を直接直してください（前の版は git の履歴にあります）。
+
+## 公開の準備と、公開する日
+
+1. Firebase のプロジェクトを作り、作ったアカウントの [Cloud Shell](https://shell.cloud.google.com) で `bash scripts/setup-firebase.sh` を流す。ページを置く場所が2つ（LPと、アプリのお試し版）でき、steady-app.net が登録される。ここでは何も公開されない。
+2. 最後に出る行のうち、`FIREBASE_PROJECT` から `DEMO_SITE` までを `.github/firebase.env` に入れる。ここからは、プルリクエストのたびに `ready` が動き、GitHub から Firebase に入れるかと、切り替えの用意がどこまで進んだかを出す。
+3. `TXT` で始まる2行を、steady-app.net の DNS に足す。いまのページは、そのまま開ける。証明書ができるまで1日ほどかかることがあるので、公開する日の2日前までに足す。
+4. 公開する日に `main` に入れる。`https://（LP_SITE の値）.web.app` に公開され、全部のページがここのファイルと同じかを、自動で確かめる。
+5. DNS の `@` の `A` を、`A` で始まる行の値に替える。証明書は先にできているので、開けない時間はできない。替えたあと、`node scripts/check-published.mjs https://steady-app.net` で確かめる。
+
+`www.steady-app.net` は、前の公開先（Netlify）が steady-app.net に送っています。前の公開先をやめる前に、こちらも Firebase に移します。
 
 ## 6つの場面の絵
 
@@ -59,5 +72,13 @@ iPhone は、日本語を文節で折り返す指定（`word-break: auto-phrase`
 | TikTok のプロフィール | https://steady-app.net/go/tt-profile |
 | YouTube | https://steady-app.net/go/yt |
 | note | https://steady-app.net/go/note |
+| Threads のプロフィール | https://steady-app.net/go/th-profile |
+| Threads の投稿 | https://steady-app.net/go/th-post |
 | 知人に送る | https://steady-app.net/go/friend |
+| 知人から友人に送っていただく文 | https://steady-app.net/go/friend-share |
+| 手でお渡しするカード | https://steady-app.net/go/card |
+| 友人を招くリンク | https://steady-app.net/go/invite |
+| 5つの質問 | https://steady-app.net/go/five |
 | ヒアリングのあと | https://steady-app.net/go/interview |
+
+SNSの投稿は、`ig-story-07` のように、うしろに動画の番号を付けます。
