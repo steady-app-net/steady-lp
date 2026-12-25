@@ -80,5 +80,6 @@ iPhone は、日本語を文節で折り返す指定（`word-break: auto-phrase`
 | 友人を招くリンク | https://steady-app.net/go/invite |
 | 5つの質問 | https://steady-app.net/go/five |
 | ヒアリングのあと | https://steady-app.net/go/interview |
+| アプリの中から、先行登録の画面を開くリンク | https://steady-app.net/join/?ref=app-wait |
 
 SNSの投稿は、`ig-story-07` のように、うしろに動画の番号を付けます。
