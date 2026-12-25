@@ -103,8 +103,10 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .dots figcaption,.dots small{grid-column:1/-1}
 .dots figcaption{font-weight:700;margin-bottom:16px;line-height:1.6}
 .dots small{display:block;margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--mute);text-wrap:balance}
-.dots i{--c:9px;display:block;position:relative;width:calc(var(--c) * 10);height:calc(var(--c) * 10);margin:0 auto 8px;background:radial-gradient(circle,var(--g2) 0 3px,transparent 3.5px) 0 0/var(--c) var(--c)}
-.dots i::before,.dots i::after{content:"";position:absolute;left:0;background:radial-gradient(circle,var(--p) 0 3.4px,transparent 3.9px) 0 0/var(--c) var(--c)}
+.dots i{--c:9px;--d:3px;display:block;position:relative;width:calc(var(--c) * 10);height:calc(var(--c) * 10);margin:0 auto 8px;background:radial-gradient(circle,var(--g2) 0 var(--d),transparent calc(var(--d) + .5px)) 0 0/var(--c) var(--c)}
+.dots i::before,.dots i::after{content:"";position:absolute;left:0;background:radial-gradient(circle,var(--p) 0 calc(var(--d) + .4px),transparent calc(var(--d) + .9px)) 0 0/var(--c) var(--c)}
+@media(max-width:374px){.dots i{--c:8px;--d:2.7px}}
+@media(max-width:345px){.dots i{--c:7px;--d:2.3px}}
 .dots i::before{top:0;width:100%;height:calc(var(--c) * var(--r))}
 .dots i::after{top:calc(var(--c) * var(--r));width:calc(var(--c) * var(--k));height:var(--c)}
 .dots div b{display:block;font-size:17px;line-height:1.4}
