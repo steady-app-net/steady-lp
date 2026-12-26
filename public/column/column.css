@@ -144,6 +144,18 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .both .fee dt{color:var(--ink2)}
 .both .fee dd{flex:none;margin:0;font-weight:700;color:var(--ink)}
 .both .fee div:has(.n){flex-wrap:wrap;row-gap:4px}
+.both .fee div:has(.f100-fee){flex-wrap:wrap;row-gap:6px}
+.both .fee .f100-fee{flex:0 0 100%;margin-bottom:3px;border-radius:12px;background:var(--pl);padding:9px 12px;font-size:14px;line-height:1.6;text-align:center}
+.f100 em,.both .fee .f100-fee em{font-style:normal;color:#c42d5a}
+.both .fee .f100-fee em{white-space:nowrap}
+.join .f100{margin:18px auto 0;width:min(100%,360px);border-radius:18px;background:var(--pl);padding:13px 14px 14px;color:var(--ink)}
+.f100>span{display:block;font-size:14px;font-weight:700;line-height:1.6}
+.f100 strong{display:block;font-size:19px;font-weight:900;line-height:1.5}
+.f100 strong b{font:600 1.24em/1 var(--fl);letter-spacing:0;margin:0 1px}
+.f100>i{display:block;margin-top:4px;font-size:13px;font-style:normal;font-weight:500;line-height:1.6;color:var(--ink2)}
+.f100>i+i{margin-top:2px}
+@media(max-width:380px){.f100 strong{font-size:18px}}
+@media(max-width:340px){.f100 strong{font-size:16.5px}}
 .both .fee .n{flex:0 0 100%;padding-bottom:3px;font-size:14px;font-weight:400;line-height:1.7;color:var(--ink2)}
 @media(max-width:359px){.both .fee div{gap:6px;font-size:14px}}
 @media(min-width:600px){.both .wa ul{grid-template-columns:1fr 1fr}.both .wa{padding:20px}.both .so{padding:26px 28px 28px}}
