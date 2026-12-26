@@ -13,25 +13,3 @@ const openTo = () => { const d = location.hash.length > 1 && document.getElement
 addEventListener('hashchange', openTo); openTo();
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href') === location.hash) openTo(); }));
 
-// コピーのボタン。data-copy に写す文、または写す要素（#id）を書く
-$$('[data-copy]').forEach(b => { const label = b.textContent; let t; b.addEventListener('click', async () => {
-  const v = b.dataset.copy, text = v.startsWith('#') ? $$('li', document.querySelector(v)).map((e, i) => `${i + 1}. ${e.textContent.trim()}`).join('\n') : v;
-  try { await navigator.clipboard.writeText(text); }
-  catch (e) { const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
-  b.textContent = 'コピーしました'; clearTimeout(t); t = setTimeout(() => { b.textContent = label; }, 2000);
-}); });
-
-// 2本目: 話せたことを押すと、数と、次に聞くことが変わる。選んだことは、この画面の外に出さない
-const nine = document.getElementById('nine');
-if (nine) {
-  const B = $$('button', nine), box = document.getElementById('nx'), [num, cap, ask, copy, more] = ['num', 'cap', 'ask', 'copy', 'more'].map(k => box.querySelector(`[data-${k}]`));
-  const draw = () => {
-    const done = B.filter(b => b.getAttribute('aria-pressed') === 'true').length, next = B.find(b => b.getAttribute('aria-pressed') !== 'true');
-    num.textContent = done; box.classList.toggle('all', !next);
-    cap.textContent = next ? `次に聞くなら「${next.dataset.t}」` : '9つとも話せています';
-    ask.replaceChildren(...(next ? next.dataset.w : 'お付き合いが|始まってからも、|ときどき|同じことを|聞いてみてください。|考えは、|少しずつ|変わります。').split('|').flatMap((x, i) => i ? [document.createElement('wbr'), x] : [x]));
-    copy.hidden = more.hidden = !next; if (next) { copy.dataset.copy = next.dataset.q; more.href = '#' + next.dataset.to; }
-  };
-  B.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); draw(); }));
-  draw();
-}
