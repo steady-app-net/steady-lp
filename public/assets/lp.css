@@ -3,7 +3,7 @@ section{padding:96px 0}
 h2{font-size:clamp(23px,7vw,28px);text-align:center;letter-spacing:.01em}
 br.sp{display:none}
 /* iPhone は文節での折り返しにまだ対応していないので、2行になることがある文は、折り返してよい所に <wbr> を入れる */
-.when,.ba .y,.fee .n,summary,details p{word-break:keep-all;overflow-wrap:anywhere}
+.when,.ba .y,.fee dt,.fee .n,summary,details p{word-break:keep-all;overflow-wrap:anywhere}
 .tint{background:var(--page)}
 
 /* 上の帯 */
@@ -79,15 +79,19 @@ br.sp{display:none}
 .ba .art img,.ba .art svg{display:block;width:100%;height:auto}
 .ba .art text{font-family:var(--f)}.ba .art .o{font-family:var(--fl)}
 
-/* 料金 */
-.fee{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fee div{border-radius:24px;padding:28px 20px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line)}
-.fee dt{font-size:15px;font-weight:700;color:var(--ink2)}
+/* 料金。1行に1つずつ。左に何の料金か、右に額 */
+.fee{margin:44px auto 0;max-width:600px;border-radius:24px;padding:6px 30px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fee div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;padding:20px 0}
+.fee div+div{border-top:1.5px solid var(--line)}
+.fee dt{font-size:17px;font-weight:700}
 .fee dd{margin:0}
-.fee .v{font:600 50px/1.2 var(--fl);margin-top:6px}.fee .v small{font:700 17px/1 var(--f);margin-left:3px}
+.fee .v{grid-area:1/2/3;font:600 44px/1.2 var(--fl)}.fee .v small{font:700 17px/1 var(--f);margin-left:3px}
 .fee .n{font-size:14px;color:var(--mute)}
+.fee .w .v{grid-row:1}.fee .w .n{grid-column:1/-1;margin-top:4px} /* 長い説明は、額の横ではなく、下の幅いっぱいに置く */
+/* ご紹介1回は、金額を1つだけ大きく見せ、見送ったときのことは、下に1文ずつ行を分けて書く */
+.fee .n.k{font-size:14px;line-height:1.7;color:var(--ink2)}.fee .k span{display:block}.fee .k span+span{margin-top:3px}
 .note{margin:20px auto 0;max-width:44em;text-align:center;font-size:14px;color:var(--mute)}
-.beta{margin:22px auto 0;max-width:720px;border-radius:18px;background:var(--bl);padding:16px 20px;text-align:center;font-weight:700;font-size:15px;color:var(--bt)}
+.beta{margin:22px auto 0;max-width:600px;border-radius:18px;background:var(--bl);padding:16px 20px;text-align:center;font-weight:700;font-size:15px;color:var(--bt)}
 
 /* よくある質問 */
 .qs{margin:44px auto 0;max-width:760px;display:grid;gap:10px}
@@ -97,6 +101,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:500 24px/1 var(--fl);color:var(--pt)}
 details[open] summary::after{content:"−"}
 details p{padding:0 0 20px;color:var(--ink2);font-size:15.5px}
+details p:not(:last-child){padding-bottom:10px}
 
 /* 先行登録 */
 .join{text-align:center}
@@ -123,7 +128,7 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
  .ba .now{padding:22px 20px 12px}
  .ba .now .y{margin-top:12px}
  .ba h4{margin-top:6px;font-size:clamp(19px,6.35vw,27px)}
- .fee{gap:10px;margin-top:32px}.fee div{padding:22px 10px}.fee .v{font-size:38px}.fee .n{font-size:13px}
+ .fee{margin-top:32px;padding:4px 20px}.fee div{padding:17px 0}.fee dt{font-size:16px}.fee .v{font-size:36px}.fee .n{font-size:13px}
  footer img{flex-basis:100%;object-fit:contain;object-position:left}
 }
 @media(max-width:380px){
@@ -137,3 +142,25 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(min-width:700px){h2{font-size:clamp(28px,4.2vw,42px)}}
+
+/* 先行登録のはじめの100人の特典。受付中の文と、終わったあとの文の、どちらを出すかは /assets/first100.js の1か所で決める。
+   大きな見出しより目立たせない。残りの人数、急がせる言葉、線で消した額は出さない */
+.first100-open [data-first100=open],.first100-closed [data-first100=closed]{display:block!important}
+.f100,.f100-fee,.f100-end{word-break:keep-all;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+.f100{margin:18px auto 0;width:min(100%,360px);border-radius:18px;background:var(--pl);padding:13px 14px 14px;text-align:center;color:var(--ink)}
+.f100>span{display:block;font-size:14px;font-weight:700;line-height:1.6}
+.f100 strong{display:block;font-size:19px;font-weight:900;line-height:1.5}
+.f100 strong b{font:600 1.24em/1 var(--fl);letter-spacing:0;margin:0 1px}
+.f100 em,.f100-fee em{font-style:normal;color:#c42d5a}
+.f100>i{display:block;margin-top:4px;font-size:13px;font-style:normal;font-weight:500;line-height:1.6;color:var(--ink2)}
+.f100-end{margin:16px auto 0;font-size:14px;font-weight:500;line-height:1.75;color:var(--ink2)} /* 終わったあとは、面も色も使わない */
+.f100-end span{display:block}
+.fee .f100-fee{grid-column:1/-1;margin-top:12px;border-radius:12px;background:var(--pl);padding:9px 14px;font-size:14px;font-weight:700;line-height:1.6;color:var(--ink);text-align:center}
+.fee .f100-fee em{font-weight:900;font-size:15.5px;white-space:nowrap}
+.hero .f100,.hero .f100-end{animation:up .6s 1.35s both}
+.first100-open .hero .pick{margin-top:-44px} /* 足した分、ロゴの上の空きを詰めて、最初の画面に収める */
+@media(max-width:380px){.f100 strong{font-size:18px}}
+@media(max-width:340px){.f100 strong{font-size:16.5px}}
+@media(max-height:720px){.f100{margin-top:14px;padding:10px 12px 11px}}
+@media(max-height:600px){.first100-open .hero .pick{margin-top:-72px}}
