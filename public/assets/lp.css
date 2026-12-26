@@ -73,6 +73,7 @@ br.sp{display:none}
 .ba .now{padding:36px 0 36px 44px;align-self:center}
 .ba .now .tg{background:var(--pl);color:#c42d5a}
 .ba .now .y{margin-top:14px;font-size:16px;font-weight:500;line-height:1.75;color:var(--ink2)}
+.ba .ib{display:inline-block} /* 行を分ける時は、このかたまりの間で分ける */
 .ba h4{margin:8px 0 0;font-size:clamp(26px,3vw,32px);font-weight:900;line-height:1.45}
 .ba .art{margin:0;align-self:center}
 .ba .art.gd{align-self:end}

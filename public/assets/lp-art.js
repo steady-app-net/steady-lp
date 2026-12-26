@@ -57,13 +57,16 @@
   // 2 紹介: お相手が大事にしていることに、自分の答えが並ぶ。同じ考えにリボン
   const know = t => g(510, 868, 1.2, 1, av(AM)) + [[child, '子ども'], [coin, 'お金'], [home, '住まい']].map(([ic, w], i) => { const y = 1120 + i * 150, a = .1 + i * .2;
     return g(510, y, 1, 1, `<rect x="-290" y="-62" width="580" height="124" rx="62" fill="#fff" stroke="${LINE}" stroke-width="5"/>${pop(-214, 0, .82, a, t, ic(W))}${g(-116, 0, .82, 1, ic(M))}${txt(-46, 15, 42, w, '')}`) + rib(694, y + 4, .48, .95 + i * .4, t); }).join('');
-  // 3 会う: お二人の会える時間が出そろい、二人とも都合がいい日にリボン。その日に、カフェで会う
-  const HERS = ['5,0', '2,2', '4,2', '6,0', '6,1', '0,2'], HIS = ['1,2', '3,2', '5,1', '2,1', '5,0'];
+  // 3 会う: 水曜日のご紹介から翌週の日曜日までの2週間に、お二人の会える日が出そろい、二人とも都合がいい日にリボン。その日に、カフェで会う
+  // 会う日の候補は、ご紹介の翌日の木曜日から、翌週の日曜日までの11日。記事の絵（column/futari.js の meet）と、マスも大きさも同じにする
+  const INTRO = (x, y) => `<text x="${x - 73}" y="${y + 9}" font-size="25" font-weight="700" fill="${INK}" text-anchor="middle">ご紹介</text><rect x="${x - 21.5}" y="${y - 21.5}" width="43" height="43" rx="11" fill="#fff" stroke="#a4a4b0" stroke-width="3"/><g fill="#8f93a8"><circle cx="${x}" cy="${y - 6.5}" r="7"/><path d="M${x - 12.5} ${y + 14}v-1a12.5 11 0 0 1 25 0v1Z"/></g>`; // 水曜日のマス。ことばは、始まる前の月曜日と火曜日の空いた所に置く
+  const HERS = ['4,0', '6,0', '2,1', '5,1'], HIS = ['3,0', '5,0', '1,1', '5,1'];
   const meet = t => {
     const cell = (x, y, k, f) => k <= 0 ? '' : g(x, y, k, 1, `<rect x="-23" y="-23" width="46" height="46" rx="12" ${f}/>`);
-    let c = R(7, d => txt(d * 53 + 23, -14, 27, '月火水木金土日'[d]));
-    for (let r = 0; r < 3; r++) for (let d = 0; d < 7; d++) {
+    let c = R(7, d => `<text x="${d * 53 + 23}" y="-14" font-size="27" font-weight="700" fill="#4b4b57" text-anchor="middle">${'月火水木金土日'[d]}</text>`);
+    for (let r = 0; r < 2; r++) for (let d = r ? 0 : 2; d < 7; d++) {
       const k = d + ',' + r, x = d * 53 + 23, y = r * 53 + 23, w = HERS.indexOf(k), m = HIS.indexOf(k), both = w >= 0 && m >= 0, on = both ? ss(1.05, 1.3, t) : 0;
+      if (k === '2,0') { c += INTRO(x, y); continue; }
       c += cell(x, y, 1, 'fill="#f1f2f6"');
       if (w >= 0 && on < 1) c += cell(x, y, 1, `fill="${W}"`);
       if (m >= 0 && on < 1) c += both ? g(x, y, back(.1 + m * .12, .45 + m * .12, t), 1, `<path d="M0-23H11a12 12 0 0 1 12 12V11a12 12 0 0 1-12 12H0Z" fill="${M}"/>`) : cell(x, y, back(.1 + m * .12, .45 + m * .12, t), `fill="${M}"`);
@@ -73,7 +76,7 @@
     const cup = x => `<g transform="translate(${x} 1262)"><path d="M0 0H76V34a34 34 0 0 1-34 34H34A34 34 0 0 1 0 34Z" fill="#fff" stroke="#c9cad4" stroke-width="5"/><path d="M76 12h10a14 14 0 0 1 0 30H74" fill="none" stroke="#e3b79c" stroke-width="9"/></g>`;
     const steam = ss(2.4, 3.4, t), line = [408, 438, 584, 614].map((x, i) => `<path d="M${x} ${n1(1238 - i % 2 * 8 + 26 * (1 - steam))}c-14-20 14-34 0-56" opacity="${n3(.9 * steam)}" ${st('#e3b79c', 7)}/>`).join('');
     return g(0, 120, 1, cafe, `<g fill="#e3b79c"><rect x="172" y="1120" width="150" height="214" rx="46"/><rect x="698" y="1120" width="150" height="214" rx="46"/></g>${g(262 - far * 420, 1000, 1, 1, body(W, 6, 0))}${g(758 + far * 420, 1000, 1, 1, body(M, -6, 0))}<rect x="100" y="1330" width="820" height="34" rx="17" fill="#c98f6b"/><rect x="488" y="1364" width="44" height="220" fill="#b57d5a"/><rect x="390" y="1575" width="240" height="24" rx="12" fill="#b57d5a"/>${cup(384)}${cup(560)}${line}`)
-      + rib(510, 1224, 1.2, 2.6, t) + g(510, mix(1160, 800, up), mix(2.4, 1.75, up), 1, `<g transform="translate(-182 -55)">${c}</g>`);
+      + rib(510, 1224, 1.2, 2.6, t) + g(510, mix(1120, 736, up), 2.25, 1, `<g transform="translate(-182 0)">${c}</g>`);
   };
   // 4 連絡先の交換: 帰りの駅。それぞれに伺い、二人とも「また会いたい」。二人のスマホがリボンで結ばれる
   const TRAIN = `<rect x="-32" y="-40" width="64" height="66" rx="16" fill="#8f93a8"/><rect x="-20" y="-26" width="40" height="24" rx="6" fill="#fff"/><circle cx="-14" cy="12" r="5" fill="#fff"/><circle cx="14" cy="12" r="5" fill="#fff"/><path d="M-20 28L-30 42M20 28L30 42" ${st('#8f93a8', 7)}/>`;
