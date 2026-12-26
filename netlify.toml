@@ -1,4 +1,10 @@
-# Netlify: public/ をそのまま公開する（ビルドなし）
+# 公開先を Firebase に移すまでの、前の公開先（Netlify）の設定。ドメインの向き先を変えたあとに消す
 [build]
   publish = "public"
   command = ""
+
+[[redirects]]
+  from = "/go/:ref"
+  to = "/?ref=:ref"
+  status = 302
+  force = true
