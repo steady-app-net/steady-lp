@@ -97,6 +97,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:500 24px/1 var(--fl);color:var(--pt)}
 details[open] summary::after{content:"−"}
 details p{padding:0 0 20px;color:var(--ink2);font-size:15.5px}
+details p:not(:last-child){padding-bottom:10px}
 
 /* 先行登録 */
 .join{text-align:center}
