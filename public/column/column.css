@@ -83,7 +83,7 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .say{padding:22px 20px 0}
 .sa{margin-top:12px;font-size:16px;font-weight:500;line-height:1.75;color:var(--ink2);}
 .st .t,.st h2{margin-top:6px;font-size:clamp(22px,6.35vw,28px);line-height:1.45;font-weight:900}
-.st .when{margin-top:12px;font-size:14px;line-height:1.7;color:var(--mute)}
+.st .when{margin-top:12px;font-size:16px;font-weight:500;line-height:1.75;color:var(--ink2);}.when+.sa{margin-top:0}
 .st .pic{padding:16px 20px 22px}
 .st>.btn{margin:0 20px 24px}
 @media(max-width:374px){.was svg{width:92px}.was .x{font-size:15px}}
@@ -143,7 +143,6 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .both .fee div{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:7px 0;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.6}
 .both .fee dt{color:var(--ink2)}
 .both .fee dd{flex:none;margin:0;font-weight:700;color:var(--ink)}
-.both .fee div:has(.n){flex-wrap:wrap;row-gap:4px}
 .both .fee div:has(.f100-fee){flex-wrap:wrap;row-gap:6px}
 .both .fee .f100-fee{flex:0 0 100%;margin-bottom:3px;border-radius:12px;background:var(--pl);padding:9px 12px;font-size:14px;line-height:1.6;text-align:center}
 .f100 em,.both .fee .f100-fee em{font-style:normal;color:#c42d5a}
@@ -156,7 +155,8 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .f100>i+i{margin-top:2px}
 @media(max-width:380px){.f100 strong{font-size:18px}}
 @media(max-width:340px){.f100 strong{font-size:16.5px}}
-.both .fee .n{flex:0 0 100%;padding-bottom:3px;font-size:14px;font-weight:400;line-height:1.7;color:var(--ink2)}
+.both .so .fn{display:grid;grid-template-columns:auto 1fr;gap:0 5px;margin-top:4px;font-size:14px;font-weight:400;line-height:1.7;color:var(--ink2)}
+.both .so .fn i{font-style:normal}.both .so .fn p{margin:0;font-size:14px;line-height:1.7;color:var(--ink2)}
 @media(max-width:359px){.both .fee div{gap:6px;font-size:14px}}
 @media(min-width:600px){.both .wa ul{grid-template-columns:1fr 1fr}.both .wa{padding:20px}.both .so{padding:26px 28px 28px}}
 /* よくある質問の形。右の「＋」は、開くと「−」になる。中に置いた図は、番号の丸を外す */
