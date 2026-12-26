@@ -159,17 +159,19 @@
   } });
   scene('match', rows([[child, '子ども'], [coin, 'お金'], [home, '住まい']]));
   scene('daily', rows([[cal, '休みの日'], [chat, '連絡'], [coin, 'お金']]));
-  // 会う: お二人の会える時間が出そろい、二人とも都合がいい時間にリボン。カフェで会う
-  const WD = ['5,0', '2,2', '4,2', '6,0', '6,1', '0,2'], MD = ['1,2', '3,2', '5,1', '2,1', '5,0'];
+  // 会う: 水曜日のご紹介から翌週の日曜日までの2週間に、お二人の会える日が出そろい、二人とも都合がいい日にリボン。カフェで会う（会う日の候補は、ご紹介の翌日から11日。前の絵は3週間あり、先のことに見えた）
+  const WD = ['5,1', '4,0', '6,0', '2,1', '6,1'], MD = ['3,0', '5,0', '1,1', '3,1', '5,1'];
   scene('meet', { vb: '40 600 940 1130', dur: 5.7, from: .7, f(u) {
     let c = R(7, d => `<text x="${d * 53 + 23}" y="-14" text-anchor="middle" font-size="27" font-weight="700" fill="#4b4b57">${'月火水木金土日'[d]}</text>`);
     const at = (d, r, k, inner) => k <= 0 ? '' : `<g transform="translate(${d * 53 + 23} ${r * 53 + 23}) scale(${n3(k)})">${inner}</g>`, sq = f => `<rect x="-23" y="-23" width="46" height="46" rx="12" ${f}/>`;
-    for (let r = 0; r < 3; r++) for (let d = 0; d < 7; d++) { const k = d + ',' + r, hit = k === '5,0', wi = WD.indexOf(k), mi = MD.indexOf(k);
+    for (let r = 0; r < 2; r++) for (let d = 0; d < 7; d++) { const k = d + ',' + r, hit = k === '5,1', wi = WD.indexOf(k), mi = MD.indexOf(k);
+      if (k === '2,0') { c += `<rect x="${d * 53}" y="0" width="46" height="46" rx="12" fill="#e7f6fd"/><text x="${d * 53 + 23}" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1b74a3">紹介</text>`; continue; }
+      if (r < 1 && d < 2) continue;
       c += `<rect x="${d * 53}" y="${r * 53}" width="46" height="46" rx="12" fill="#f1f2f6"/>`;
       if (wi >= 0 && !(hit && u > 3.2)) c += at(d, r, back(.45 + wi * .13, .8 + wi * .13, u), sq(`fill="${W}"`));
       if (mi >= 0 && !(hit && u > 3.2)) c += at(d, r, back(1.1 + mi * .14, 1.45 + mi * .14, u), hit ? `<path d="M0-23H11a12 12 0 0 1 12 12V11a12 12 0 0 1-12 12H0Z" fill="${M}"/>` : sq(`fill="${M}"`));
       if (hit && u > 2.5) c += `<g opacity="${n3(ss(2.5, 2.8, u))}">${at(d, r, 1 + .25 * Math.sin(cl((u - 2.5) / .5) * Math.PI), sq(`fill="#fff" stroke="${PK}" stroke-width="4"`))}</g>` + rib(d * 53 + 23, r * 53 + 25, .27, 2.65, u, 17); }
-    const m = ss(3.4, 4.1, u), cal = g(510, mix(1150, 772, m), mix(1.7, 1.36, m), cl((u - .1) / .25), `<g transform="translate(-218 -72) scale(1.2)">${c}</g>`);
+    const m = ss(3.4, 4.1, u), cal = g(510, mix(1150, 772, m), 1.95, cl((u - .1) / .25), `<g transform="translate(-218 -38) scale(1.2)">${c}</g>`);
     const inn = 1 - back(3.6, 4.4, u), p = (x, s, cc) => g(x - s * inn * 420, 1000, 1, 1, body(cc, s * (5 + 2 * Math.sin(u * 2.2 + s)), 0));
     return (u > 3.5 ? g(0, 120, 1, ss(3.5, 4, u), `<g fill="#e3b79c"><rect x="172" y="1120" width="150" height="214" rx="46"/><rect x="698" y="1120" width="150" height="214" rx="46"/></g>${p(262, 1, W)}${p(758, -1, M)}<rect x="100" y="1330" width="820" height="34" rx="17" fill="#c98f6b"/><rect x="488" y="1364" width="44" height="220" fill="#b57d5a"/><rect x="390" y="1575" width="240" height="24" rx="12" fill="#b57d5a"/>${cup(384, 1262, 1, '#c9cad4')}${cup(560, 1262, 1, '#c9cad4')}${steam([408, 438, 584, 614], 1245, u, '#e3b79c')}`) : '') + rib(510, 1222, 1.2, 4.6, u) + cal;
   } });

@@ -73,7 +73,7 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .scene.two{border-radius:0;background:none}
 /* 「今まで」（灰色の帯）と「Steadyなら」を、1つの面に並べる。LPの6つの場面と同じ形。小さい文で何が起きるか、大きい文でどうなるかを言う */
 .st{display:grid;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--line),0 34px 60px -44px rgba(60,40,90,.4)}
-.sec h2+.st{margin-top:20px}
+.sec h2+.st{margin-top:20px}.sec .txt+.st{margin-top:24px}
 .tg{display:flex;align-items:center;gap:7px;width:max-content;padding:4px 13px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.6;background:var(--pl);color:var(--pd)}
 .tg .bow{width:19px;height:15px}
 .was{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:16px 16px 16px 20px;background:var(--line)}
