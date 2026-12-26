@@ -100,6 +100,8 @@ async function send(f, sync) {
   } catch {
     sending = false; b.textContent = '登録する'; sync();
     msg.innerHTML = `<p class="err">うまく送れませんでした。もう一度<wbr>「登録する」&#8288;を<wbr>押してください。続くときは、メールでも<wbr>登録できます。<a href="${esc(mailTo())}">${MAIL}</a>&nbsp;を押すと、<wbr>お名前や年齢などが<wbr>入ったメールが<wbr>開きます。そのまま<wbr>送ってください。</p>`;
+    // この案内が出たあとに直した答えも入るように、メールの中身は、押した時に作り直す
+    msg.querySelector('a').addEventListener('click', e => { e.currentTarget.href = mailTo(); });
     msg.scrollIntoView({ block: 'center' });
   }
 }
