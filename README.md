@@ -88,3 +88,14 @@ iPhone は、日本語を文節で折り返す指定（`word-break: auto-phrase`
 | アプリの中から、先行登録の画面を開くリンク | https://steady-app.net/join/?ref=app-wait |
 
 SNSの投稿は、`ig-story-07` のように、うしろに動画の番号を付けます。
+
+## 開いた回数
+
+LP、先行登録の画面、記事を開いた回数を、Firebase の Firestore（東京、無料の分だけ）に残します。残るのは「日付、ページの名前、リンクの名前」ごとの回数だけで、1回ごとの記録は残りません。
+送るのは `public/assets/count.js`、足せる形を決めているのは `firestore.rules` です。`firestore.rules` は、main に入ると自動で入ります。
+
+- ページの名前は、`top`（LP）、`join`（先行登録）、`col`（記事の一覧）、`col1` のような記事の番号（`?ref=col1` と同じ番号）です。
+- 新しい記事では、`column.js` を読み込む行のすぐ下に `<script src="/assets/count.js" data-page="col4" defer></script>` を、その記事の番号で入れます。`col99` までは、`firestore.rules` を変えずに使えます。
+- 記事のほかにページを増やす時は、`firestore.rules` にそのページの名前を足します。送るものを増やす時は、先にプライバシーポリシーの4を直します。
+- リンクの名前に、人のお名前を入れません。Google Cloud の「データアクセスの監査ログ」も入れません。入れると、開いた方の IPアドレスが記録に残ります。
+- 手元で開いた分と、確かめの道具で開いた分は、数えません。

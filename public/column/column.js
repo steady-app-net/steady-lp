@@ -20,4 +20,5 @@ const q = new URLSearchParams(location.search);
 let from = q.get('ref') || q.get('utm_source') || '';
 try { if (from) sessionStorage.setItem('steady-ref', from); else from = sessionStorage.getItem('steady-ref') || ''; } catch { /* 保存できない端末では、このページだけで運ぶ */ }
 from = from.toLowerCase().replace(/[^a-z0-9_-]/g, '').split('_col')[0].slice(0, 26);
+window.STEADY_REF = from; // 開いた回数を数える時の名前（/assets/count.js）
 if (from && !from.startsWith('col')) $$('a[href*="?ref=col"]').forEach(a => { a.href = a.getAttribute('href').replace('?ref=', `?ref=${from}_`); });

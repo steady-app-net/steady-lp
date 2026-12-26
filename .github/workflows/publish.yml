@@ -2,6 +2,7 @@
 #   check   プルリクエスト、main に入ったとき、毎朝7時台（日本時間）。合わなくなると、GitHub から失敗のメールが届く。
 #   ready   プルリクエストのたびに、Firebase に入れるか、steady-app.net の切り替えの用意がどこまで進んだかを見る。公開はしない。
 #   deploy  main に入ったときだけ。公開したあと、全部のページが、このリポジトリのファイルと同じかを確かめる。
+#           そのあと、開いた回数を数える場所の決まり（firestore.rules）を入れる。
 # ready と deploy は、.github/firebase.env に値が入ってから動く。
 name: publish
 on:
@@ -75,3 +76,8 @@ jobs:
         env:
           PROJECT: ${{ steps.v.outputs.FIREBASE_PROJECT }}
           SITE: ${{ steps.v.outputs.LP_SITE }}
+      # 開いた回数を数える場所の決まり（firestore.rules）を入れる。中身が前と同じなら、何も変わらない。数える場所は東京に作ってある
+      - if: steps.v.outputs.FIREBASE_PROJECT != ''
+        run: npx --yes firebase-tools@16.0.1 deploy --only firestore:rules --project "$PROJECT" --non-interactive
+        env:
+          PROJECT: ${{ steps.v.outputs.FIREBASE_PROJECT }}
