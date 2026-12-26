@@ -3,7 +3,7 @@
 // 選択肢の文字は、form.js の Q と同じにしておくこと（違うと送れない）。
 // 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しにまだ対応していないため）。画面にも、送る答えにも出ない。
 // 質問に d を書くと、質問のすぐ下に、短い説明が小さく出る（書かなければ、何も出ない）。
-import { FORM, mailFix, mailOk, submit } from './form.js';
+import { mailFix, mailOk, submit } from './form.js';
 const REF = window.STEADY_REF || '';
 const PAGES = [
   { h: 'あなたのことを<br>教えてください', q: [
@@ -33,6 +33,11 @@ const ready = (n = page) => {
 const show = s => s.replaceAll('|', '<wbr>'), plain = s => s.replaceAll('|', '');
 const hint = q => (q.d ? `<p class="hint" id="${q.k}-d">${show(q.d)}</p>` : '');
 const opts = q => `<fieldset${q.d ? ` aria-describedby="${q.k}-d"` : ''}><legend>${show(q.t)}</legend>${hint(q)}<div class="opts ${q.c || ''}">${q.o.map(o => `<label class="opt"><input type="radio" name="${q.k}" value="${plain(o)}" ${A[q.k] === plain(o) ? 'checked' : ''}><span class="mk"></span><span>${show(o)}</span></label>`).join('')}</div></fieldset>`;
+// 何度押しても送れない時に使うメール。アドレスを押すと、登録に要る答えが入ったメールが開く。届いたら、運営がこの画面から代わりに登録する
+const MAIL = 'info@steady-app.net';
+const mailTo = () => `mailto:${MAIL}?subject=${encodeURIComponent('Steady の先行登録')}&body=${encodeURIComponent([
+  `メールアドレス: ${mailFix(A.email)}`, `お名前: ${A.name.trim()}`, `性別: ${A.gender}`, `年齢: ${A.age}`, `お住まい: ${A.area}`, '',
+  '18歳以上で、結婚していません。', 'プライバシーポリシーに同意し、ご案内のメールを受け取ります。'].join('\r\n'))}`;
 const contact = () => `
   <label class="field"><span class="lb">メールアドレス</span><input class="in" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="200" aria-describedby="mail-err" value="${esc(A.email)}"></label>
   <div id="mail-err" role="alert"></div>
@@ -94,7 +99,7 @@ async function send(f, sync) {
     sending = false; done();
   } catch {
     sending = false; b.textContent = '登録する'; sync();
-    msg.innerHTML = `<p class="err">うまく送れませんでした。もう一度「登録する」を押してください。続くときは、<a href="${FORM}/viewform" target="_blank" rel="noopener">こちらのフォーム</a>からも登録できます。</p>`;
+    msg.innerHTML = `<p class="err">うまく送れませんでした。もう一度<wbr>「登録する」&#8288;を<wbr>押してください。続くときは、メールでも<wbr>登録できます。<a href="${esc(mailTo())}">${MAIL}</a>&nbsp;を押すと、<wbr>お名前や年齢などが<wbr>入ったメールが<wbr>開きます。そのまま<wbr>送ってください。</p>`;
     msg.scrollIntoView({ block: 'center' });
   }
 }
