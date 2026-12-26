@@ -61,3 +61,6 @@ iPhone は、日本語を文節で折り返す指定（`word-break: auto-phrase`
 | note | https://steady-app.net/go/note |
 | 知人に送る | https://steady-app.net/go/friend |
 | ヒアリングのあと | https://steady-app.net/go/interview |
+
+記事を案内するときは、記事のアドレスのうしろに `?ref=（名前）` を付けます。登録されたときに、`ref:ig-post_col2-end` のように、来た所と、押したボタンの両方が残ります。
+名前は26文字までです。例: https://steady-app.net/column/before-dating/?ref=ig-post
