@@ -1,4 +1,5 @@
 {
+  "firestore": { "rules": "firestore.rules", "location": "asia-northeast1" },
   "hosting": {
     "public": "public",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],

@@ -16,7 +16,7 @@ const PAGES = [
     { k: 'tired', t: 'マッチングアプリや|婚活で、一番|疲れたことは|何ですか？', c: 'c2', o: ['相手探し', 'メッセージの|やりとり', '日程の|調整', '会ったら|考えが|違った', '写真や|条件で|判断される'] }] },
   { h: 'Steady のことを<br>聞かせてください', skip: true, q: [
     { k: 'like', t: 'Steady で|一番|ひかれた|ところは|どこですか？', o: ['Steady が相手を選んでくれる', '価値観を先に伝えられる', '日程の調整がいらない', 'いいねを送らなくていい', '会ったあとの振り返りがある'] },
-    { k: 'price', t: '料金は、入会時に|3,000円、会う日が|決まった|ご紹介1回に|つき|3,000円の|予定です。どう感じますか？', d: 'ご自分が|見送ったときは1,500円、|お相手だけが見送ったときは0円です。', o: ['この料金なら払ってもよい', '内容しだい', '高いと感じる'] },
+    { k: 'price', t: '料金は、入会時に|3,000円、会う日が|決まった|ご紹介1回につき|3,000円の|予定です。どう感じますか？', d: 'ご自分が|見送ったときは1,500円、|お相手だけが見送ったときは0円です。', o: ['この料金なら払ってもよい', '内容しだい', '高いと感じる'] },
     { k: 'talk', t: '30分ほど|オンラインで、お話を|聞かせて|いただけますか？', o: ['はい、協力できます', '今回は見送ります'] },
     // リンクから来た経路が分かっているときは聞かない
     ...(REF ? [] : [{ k: 'source', t: 'Steady をどこで知りましたか？', c: 'c2', o: ['Instagram', 'X', 'TikTok', 'YouTube', '知人から', '検索'] }])] },
@@ -57,6 +57,7 @@ function draw() {
     <main><h1 tabindex="-1">${P.h}</h1>${P.skip ? '<p class="sub">答えたいものだけ、お答えください。</p>' : ''}
     <form novalidate>${P.q.map(opts).join('')}${last ? contact() : ''}
       <div class="msg" role="alert"></div>
+      ${page ? '' : '<p class="pol"><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></p>'}
       ${P.skip && !PAGES[page + 1].contact ? '<button class="skip" type="button">連絡先の入力へ進む</button>' : ''}
       <div class="bar"><button class="btn ${last ? 'go' : 'pri'}" type="submit">${last ? '登録する' : '次へ'}</button></div></form></main>`;
   const f = app.querySelector('form'), b = f.querySelector('.bar .btn');
