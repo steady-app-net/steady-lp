@@ -73,7 +73,7 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .scene.two{border-radius:0;background:none}
 /* 「今まで」（灰色の帯）と「Steadyなら」を、1つの面に並べる。LPの6つの場面と同じ形。小さい文で何が起きるか、大きい文でどうなるかを言う */
 .st{display:grid;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--line),0 34px 60px -44px rgba(60,40,90,.4)}
-.sec .no+.st{margin-top:20px}
+.sec h2+.st{margin-top:20px}
 .tg{display:flex;align-items:center;gap:7px;width:max-content;padding:4px 13px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.6;background:var(--pl);color:var(--pd)}
 .tg .bow{width:19px;height:15px}
 .was{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:16px 16px 16px 20px;background:var(--line)}
@@ -99,11 +99,11 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .ans a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--bt);text-underline-offset:4px}
 
 /* 数字で見せる: 譲れないことの数と、当てはまる人（10×10の点） */
-.dots,.bars,.care{margin-top:22px;padding:22px 18px 20px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--line)}
-:is(.dots,.bars,.seen,.care) figcaption{font-size:18px;font-weight:700;line-height:1.55}
+.dots,.bars{margin-top:22px;padding:22px 18px 20px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--line)}
+:is(.dots,.bars) figcaption{font-size:18px;font-weight:700;line-height:1.55}
 .dots>p,.bars>p{margin-top:6px;font-size:16px;line-height:1.75;color:var(--ink2)}
-:is(.dots,.bars,.care) small{display:block;margin-top:12px;font-size:14px;line-height:1.7;color:var(--mute)}
-:is(.bars small,.part p.src) a{display:inline-block;padding:12px 0;margin:-12px 0;color:inherit;text-underline-offset:3px}
+:is(.dots,.bars) small{display:block;margin-top:12px;font-size:14px;line-height:1.7;color:var(--mute)}
+:is(.bars small,.wrap>p.src) a{padding:12px 0;color:inherit;text-underline-offset:3px}
 .dots ol{margin-top:14px;padding:0;list-style:none}
 .dots li{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:center;padding:14px 10px;border-radius:18px}
 .dots li.ok{background:var(--pl)}
@@ -115,30 +115,52 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .dots li b{display:block;font-size:22px;font-weight:900;line-height:1.4}
 .dots li p{margin-top:2px;font-size:15px;line-height:1.7}
 .flow{margin-top:24px}
-.flow ol{padding:0;list-style:none}
-.flow li{position:relative;padding:0 0 26px 112px;min-height:96px}
-.flow li:last-child{padding-bottom:0;min-height:68px}
-.flow .ln,.flow .pp{position:absolute;left:0;width:112px;display:block}
-.flow .ln{top:24px;height:100%}
-.flow .ln path{fill:none;stroke-width:5;vector-effect:non-scaling-stroke}
-.flow .pp{top:0;height:auto;overflow:visible}
-.flow li>a{display:block;padding:2px 0 0 16px;color:inherit;text-decoration:none}
-.flow .who{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.7;background:var(--page);color:var(--ink)}
-.flow .you{background:var(--pl);color:var(--pd)}.flow .by{background:var(--bl);color:var(--bt)}
-.flow .n{margin-right:8px;font:600 20px/1 var(--fl);color:var(--mute);vertical-align:-2px}
+.flow ol{display:grid;gap:22px;padding:0;list-style:none}
+.flow li{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:14px 16px 14px 14px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:60px;bottom:-22px;width:4px;height:22px;background:#f7a9be}
+.flow .pp{display:block;width:96px;height:96px;border-radius:16px;background:var(--page);font-family:var(--f)}
+.flow .n{margin-right:8px;font:600 24px/1 var(--fl);color:var(--ink);vertical-align:-3px}
+.flow .who{display:inline-flex;align-items:center;gap:6px;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.7;vertical-align:middle;background:var(--page);color:var(--ink)}
+.flow .by{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}.flow .bow{width:17px;height:14px}
 .flow b{display:block;margin-top:6px;font-size:17px;line-height:1.6}
 .flow .d{display:block;font-size:15px;line-height:1.7;color:var(--ink2)}
-.seen{margin-top:22px;padding:22px 18px 20px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--line);scroll-margin-top:84px}
-.seen ol{margin-top:16px;padding:0;list-style:none}
-.seen ol>li{position:relative;padding:0 0 20px 24px}
-.seen ol>li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--p)}
-.seen ol>li::after{content:"";position:absolute;left:5px;top:26px;bottom:-2px;width:2px;background:var(--pl)}
+/* 今まで（どちらかを選んでいた）と、Steadyなら */
+.both{margin-top:22px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1.5px var(--line),0 34px 60px -44px rgba(60,40,90,.4)}
+.both .wa{padding:18px 16px 18px;background:var(--line)}.both .wa .tg{background:#fff;color:var(--mute)}
+.both ul{padding:0;list-style:none}
+.both .wa ul{display:grid;gap:10px;margin-top:12px}
+.both .wa li{padding:14px 16px 15px;border-radius:18px;background:#fff}
+.both b{display:block;font-size:17px;line-height:1.6}
+.both .wa p{font-size:15px;line-height:1.7;color:var(--ink2)}
+.both .wa .ng{margin-top:6px;padding-top:6px;border-top:1.5px solid var(--line);font-weight:700;color:var(--ink)}
+.both .so{padding:22px 20px 24px}
+.both h3{margin-top:10px;font-size:clamp(22px,6.5vw,28px);line-height:1.45;font-weight:900}
+.both .so ul{display:grid;gap:16px;margin-top:18px}
+.both .so li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.both .so .ic{width:44px;height:44px;border-radius:50%;background:var(--pl);color:var(--pt);display:grid;place-items:center}
+.both .so li span:not(.ic){display:block;font-size:15px;line-height:1.7;color:var(--ink2)}
+@media(min-width:600px){.both .wa ul{grid-template-columns:1fr 1fr}.both .wa{padding:20px}.both .so{padding:26px 28px 28px}}
+/* よくある質問の形。右の「＋」は、開くと「−」になる。中に置いた図は、番号の丸を外す */
+.deep,.qa{scroll-margin-top:84px}
+details:is(.deep,.qa) summary::after{content:"+";flex:none;width:20px;height:auto;margin:0;border:0;transform:none;transition:none;font:500 26px/1 var(--fl);text-align:center;color:var(--pt)}
+details:is(.deep,.qa)[open] summary::after{content:"−";margin:0;transform:none}
+details.qa summary{grid-template-columns:44px 1fr 20px}
+.wrap>.deep+.deep{margin-top:12px}
+.deep :is(.seen,.pick3) li{display:block}.deep :is(.seen ul,.pick3) li::before{content:none}
+.deep .pick3{margin-top:14px;gap:10px}
+.deep .seen ol{display:block;margin-top:18px;padding:0;list-style:none}
+.seen ol>li{position:relative;padding:0 0 24px 26px}
+.deep .seen ol>li::before{content:"";position:absolute;z-index:1;left:0;top:6px;width:14px;height:14px;margin:0;border-radius:50%;background:var(--p)}
+.seen ol>li::after{content:"";position:absolute;left:5.5px;top:13px;bottom:-13px;width:3px;background:#f7a9be}
 .seen ol>li:last-child::after{content:none}
 .seen b{display:block;font-size:16.5px;line-height:1.6}
 .seen p{font-size:15px;line-height:1.7;color:var(--ink2)}
 .seen .pills{margin-top:8px}
-.no2{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:16px;border-radius:20px;background:var(--page)}
+.deep .no2{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;align-items:center;padding:16px;border-radius:20px;background:var(--page)}
+.deep .no2>div{display:contents}
+.no2 p{grid-column:1/3}
 .no2 .ic{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--bt);display:grid;place-items:center}
+@media(min-width:600px){.no2 .ic{grid-row:1/3}.no2 p{grid-column:2}}
 .bars ol{display:grid;gap:12px;margin-top:16px;padding:0;list-style:none}
 .bars li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
 .bars li b{grid-column:1/3;font-size:15px;line-height:1.5}
@@ -146,16 +168,30 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .bars li.hi i{background:var(--p)}
 .bars li em{font-style:normal;font-weight:700;font-size:15px;line-height:1.4}
 .bars .so{margin-top:16px;font-weight:700;color:var(--ink)}
-.care .top1,.care li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
-.care .top1{margin-top:14px;padding:16px;border-radius:20px;background:var(--pl)}
-.care .ic{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--pt);display:grid;place-items:center}
-.care li .ic{background:var(--bl);color:var(--bt)}
-.care b{display:block;font-size:16.5px;line-height:1.55}
-.care li b{font-size:15.5px}
-.care div>span{display:block;font-size:14px;line-height:1.6;color:var(--ink2)}
-.care .top1 p{margin-top:4px;font-size:15px;line-height:1.7}
-.care ul{display:grid;gap:14px;margin-top:16px;padding:0 0 0 16px;list-style:none}
-@media(max-width:345px){.dots i{--c:9px}.dots li{column-gap:12px;padding-inline:4px}.flow li{padding-left:92px}.flow .ln,.flow .pp{width:92px}.flow li>a{padding-left:12px}}
+/* お付き合いの前とあとで、アプリの画面がどう変わるか */
+.turn{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+.turn>div{display:grid;grid-template-rows:auto auto 1fr;justify-items:center;text-align:center}
+.turn .tm{padding:3px 12px;border-radius:99px;background:var(--page);font-size:14px;font-weight:700;line-height:1.7;color:var(--ink2)}
+.turn>div+div .tm{background:var(--pl);color:var(--pd)}
+.turn b{margin-top:8px;font-size:16px;line-height:1.5}
+.turn svg{display:block;width:100%;max-width:190px;height:auto;margin-top:12px}
+.turn svg text{font-family:var(--f);font-weight:700}
+.turn::after{content:"";position:absolute;left:50%;top:62%;width:12px;height:12px;margin:-6px 0 0 -10px;border:solid var(--pt);border-width:3px 3px 0 0;border-radius:2px;transform:rotate(45deg)}
+@media(max-width:359px){.turn{gap:22px}.turn .tm{padding:3px 8px;font-size:13px;white-space:nowrap}}
+@media(min-width:600px){.turn{gap:64px;max-width:520px;margin-inline:auto}}
+/* ご紹介する方を選ぶときに見ていること。より重く見ていることはピンクの面に大きく4つ、参考にしていることは短い札で並べる */
+.look{display:grid;gap:12px;margin-top:22px}
+.look>div{padding:22px 18px 24px;border-radius:24px}
+.look .hi{background:var(--pl)}.look .lo{background:var(--page)}
+.look h3{font-size:19px;line-height:1.5}
+.look .hi ul{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:16px;padding:0;list-style:none}
+.look .ic{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--pt);display:grid;place-items:center}
+.look b{display:block;margin-top:10px;font-size:16px;line-height:1.5}
+.look .d{display:block;margin-top:2px;font-size:14px;line-height:1.65;color:var(--ink2)}
+.look .pills{margin-top:12px}.look .pills li{background:#fff;font-size:15px}
+@media(min-width:600px){.look .hi ul{grid-template-columns:repeat(4,1fr)}.look>div{padding:26px 28px 28px}}
+@media(max-width:389px){.look>div{padding-inline:16px}.look .hi ul{column-gap:10px}.look b{font-size:15px}}
+@media(max-width:345px){.top h1{font-size:28px}.dots i{--c:9px}.dots li{column-gap:12px;padding-inline:4px}.flow li{grid-template-columns:72px 1fr;gap:12px;padding:12px}.flow .pp{width:72px;height:72px}.flow li:not(:last-child)::after{left:46px}}
 
 /* そのまま使える言い方 */
 .ex{margin-top:14px;padding:16px 18px 18px;border-radius:20px;background:var(--page)}
@@ -238,7 +274,7 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .when3 b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
 @media(max-width:345px){.when3 em{font-size:15px}}
 .three.num li{grid-template-columns:76px 1fr}@media(min-width:700px){.three.num li{grid-template-columns:1fr}}.three.num b{font:700 22px/1.4 var(--fl);color:var(--pd)}.three.num li:nth-child(n) b{color:var(--pd)}
-.part p.src{margin-top:10px;font-size:14px;line-height:1.7;color:var(--mute)}
+.wrap>p.src{margin-top:10px;font-size:14px;line-height:1.7;color:var(--mute)}
 .sec .sub{font-size:19px;line-height:1.55;margin-top:34px;scroll-margin-top:84px}.sub+.txt{margin-top:10px}
 /* 迷ったときなどの、言い方の例 */
 .says{display:grid;gap:10px;margin-top:22px;padding:0;list-style:none}
@@ -341,16 +377,29 @@ footer a{color:var(--ink2);text-decoration:none}
  .js .pick:not(.on) *,.js .pick:not(.on) *::before,.pick *,.pick *::before{animation-duration:.01ms!important;animation-delay:0s!important;animation-play-state:running!important}
 }
 
-/* よくある例（うすいブルーの面）。誰かの体験ではないので、下の一行で、どう作った例かを言う */
+/* よくある例（うすいブルーの面に、会話の吹き出し）。誰かの体験ではないので、下の一行で、どう作った例かを言う */
 .own{margin-top:22px;padding:18px 18px 20px;border-radius:20px;background:var(--bl)}
 .own .tg,.res .tg{background:#fff;color:var(--bt)}
-.own ol{margin-top:14px;padding:0;list-style:none}
-.own li{position:relative;padding:0 0 16px 22px}
-.own li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--bt)}
-.own li:not(:last-child)::after{content:"";position:absolute;left:4px;top:24px;bottom:-4px;width:2px;background:var(--bm)}
-.own li b{display:block;font-size:15px;line-height:1.8;color:var(--bt)}
-.own li p{font-size:16px;line-height:1.75}
+.own ol{margin-top:16px;padding:0;list-style:none;display:grid;gap:12px}
+.own li{display:flex;align-items:flex-end;gap:8px;max-width:88%}
+.own li p{padding:10px 14px;border-radius:18px 18px 18px 6px;background:#fff;font-size:16px;line-height:1.7}
+.own li svg{flex:none;width:32px;height:32px;border-radius:50%;background:#fff}
+.own li.r{justify-self:end;flex-direction:row-reverse}
+.own li.r p{border-radius:18px 18px 6px 18px;background:var(--bt);color:#fff}
+/* 日にちと場面。やりとりの間がどれだけ空いたかを見せる */
+.own li.d{justify-self:stretch;max-width:none;align-items:center;gap:10px;margin-top:10px;font-size:14px;font-weight:700;line-height:1.6;color:var(--bt)}
+.own li.d:first-child{margin-top:0}
+.own li.d::before,.own li.d::after{content:"";flex:1;min-width:12px;height:2px;border-radius:1px;background:var(--bm)}
+/* 言えなかったことと、来なかった返事は、点線の形で見せる */
+.own li.m p,.own li.n p{background:none;border:2px dashed #8cc4e0;color:var(--ink)}
+.own li.m p b{display:block;font-size:14px;line-height:1.6;color:var(--bt)}
+.own li.n p{color:var(--ink2)}
+.own li.e{justify-self:stretch;max-width:none}
+.own li.e p{flex:1;border-radius:14px;padding:12px 14px;font-weight:700;text-align:center}
+@media(max-width:360px){.own{padding:18px 14px 20px}.own li{max-width:100%;gap:6px}.own li p{padding:10px 12px}.own li svg{width:28px;height:28px}}
+.own .who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .own p.by,.deep p.src{margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.own p.by{margin-top:10px}
 /* 押すと開く説明の中に置く、研究の紹介。場面の話には置かない */
 .deep .res{margin-top:14px;padding:16px 16px 18px;border-radius:18px;background:var(--bl)}
 .deep .res p+p{margin-top:10px}
