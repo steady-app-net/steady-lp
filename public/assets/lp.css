@@ -87,6 +87,7 @@ br.sp{display:none}
 .fee dd{margin:0}
 .fee .v{grid-area:1/2/3;font:600 44px/1.2 var(--fl)}.fee .v small{font:700 17px/1 var(--f);margin-left:3px}
 .fee .n{font-size:14px;color:var(--mute)}
+.fee .w .v{grid-row:1}.fee .w .n{grid-column:1/-1;margin-top:4px} /* 長い説明は、額の横ではなく、下の幅いっぱいに置く */
 .note{margin:20px auto 0;max-width:44em;text-align:center;font-size:14px;color:var(--mute)}
 .beta{margin:22px auto 0;max-width:600px;border-radius:18px;background:var(--bl);padding:16px 20px;text-align:center;font-weight:700;font-size:15px;color:var(--bt)}
 
