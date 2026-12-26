@@ -165,7 +165,7 @@
     let c = R(7, d => `<text x="${d * 53 + 23}" y="-14" text-anchor="middle" font-size="27" font-weight="700" fill="#4b4b57">${'月火水木金土日'[d]}</text>`);
     const at = (d, r, k, inner) => k <= 0 ? '' : `<g transform="translate(${d * 53 + 23} ${r * 53 + 23}) scale(${n3(k)})">${inner}</g>`, sq = f => `<rect x="-23" y="-23" width="46" height="46" rx="12" ${f}/>`;
     for (let r = 0; r < 2; r++) for (let d = 0; d < 7; d++) { const k = d + ',' + r, hit = k === '5,1', wi = WD.indexOf(k), mi = MD.indexOf(k);
-      if (k === '2,0') { c += `<rect x="${d * 53}" y="0" width="46" height="46" rx="12" fill="#e7f6fd"/><text x="${d * 53 + 23}" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1b74a3">紹介</text>`; continue; }
+      if (k === '2,0') { c += `<rect x="${d * 53}" y="0" width="46" height="46" rx="12" fill="#e7f6fd"/><text x="${d * 53 + 23}" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#1b74a3">紹介</text>`; continue; }
       if (r < 1 && d < 2) continue;
       c += `<rect x="${d * 53}" y="${r * 53}" width="46" height="46" rx="12" fill="#f1f2f6"/>`;
       if (wi >= 0 && !(hit && u > 3.2)) c += at(d, r, back(.45 + wi * .13, .8 + wi * .13, u), sq(`fill="${W}"`));
