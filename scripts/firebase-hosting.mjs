@@ -2,10 +2,11 @@
 //   setup  ページを置く場所を2つ作り、steady-app.net を登録して、次に使う値を出す（setup-firebase.sh の最後に動く）
 //   state  用意がどこまで進んだかを出す（GitHub で、プルリクエストのたびに動く）
 //   TOKEN=入るための一時的な文字列 node scripts/firebase-hosting.mjs state プロジェクトID
-import { resolve4, resolveTxt } from 'node:dns/promises';
+import { resolve4, resolveCname, resolveMx, resolveNs, resolveTxt, Resolver } from 'node:dns/promises';
+import https from 'node:https';
 import tls from 'node:tls';
 
-const DOMAIN = 'steady-app.net', DEMO = 'steady-otameshi';
+const DOMAIN = 'steady-app.net', DEMO = 'steady-otameshi', BEFORE = '75.2.60.5'; // BEFORE は、切り替える前の Netlify の A
 const [cmd, P] = process.argv.slice(2);
 const API = `${process.env.HOSTING_API || 'https://firebasehosting.googleapis.com'}/v1beta1/projects/${P}/`;
 const WAIT = Number(process.env.WAIT || 5);
@@ -100,6 +101,22 @@ async function state() {
   await now('A', '@', resolve4(DOMAIN));
   await now('TXT', '@', resolveTxt(DOMAIN), 'hosting-site=');
   await now('TXT', '_acme-challenge', resolveTxt(`_acme-challenge.${DOMAIN}`));
+  await now('CNAME', 'www', resolveCname(`www.${DOMAIN}`));
+  // メールの行。切り替えの時に消えると、info@ と admin@ に届かなくなる
+  await now('MX', '@', resolveMx(DOMAIN).then(l => l.map(m => `${m.priority} ${m.exchange}`)));
+  await now('TXT', '@', resolveTxt(DOMAIN), 'v=spf1');
+  await now('TXT', '_dmarc', resolveTxt(`_dmarc.${DOMAIN}`));
+  await now('TXT', 'google._domainkey', resolveTxt(`google._domainkey.${DOMAIN}`).then(l => l.flat().map(v => v.slice(0, 24))));
+  // もとの DNS に直に聞く。ttl は、替えたあとに前の値が残る長さ（秒）
+  const ns = new Resolver();
+  await resolveNs(DOMAIN).then(async l => { ns.setServers((await Promise.all(l.map(n => resolve4(n)))).flat()); await now('もとの A', '@', ns.resolve4(DOMAIN, { ttl: true }).then(a => a.map(x => `${x.address}（ttl ${x.ttl}）`))); }).catch(e => console.log(`  もとの A を読めませんでした（${e.code}）`));
+  const before = await new Promise(done => {
+    https.get({ host: BEFORE, servername: DOMAIN, headers: { host: DOMAIN }, path: '/', timeout: 10000 }, r => {
+      const c = r.socket.getPeerCertificate(); let b = '';
+      r.on('data', x => { b += x; }).on('end', () => done(`${r.statusCode === 200 ? 'はい' : 'いいえ'}（${r.statusCode}、題「${b.match(/<title>([^<]*)/)?.[1] || '無し'}」、証明書は ${c.issuer?.O} の、${c.valid_to} まで）`));
+    }).on('error', e => done(`いいえ（${e.code || e.message}）`)).on('timeout', function () { done('いいえ（返事が無い）'); this.destroy(); });
+  });
+  console.log(`A を ${BEFORE} に戻したら、前のサイトが開けるか: ${before}`);
   const ip = rows(d).find(r => r.startsWith('A '))?.split(' ')[2] || '199.36.158.100';
   const open = await new Promise(done => {
     const c = tls.connect({ host: ip, port: 443, servername: DOMAIN, timeout: 10000 }, () => { done(`はい（証明書を出した所: ${c.getPeerCertificate().issuer.O}）`); c.end(); });
