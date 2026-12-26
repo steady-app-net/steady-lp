@@ -138,11 +138,13 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .both .so ul{display:grid;gap:16px;margin-top:18px}
 .both .so li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
 .both .so .ic{width:44px;height:44px;border-radius:50%;background:var(--pl);color:var(--pt);display:grid;place-items:center}
-.both .so li span:not(.ic){display:block;font-size:15px;line-height:1.7;color:var(--ink2)}
+.both .so li span:not(.ic,.nb){display:block;font-size:15px;line-height:1.7;color:var(--ink2)}
 .both .fee{margin:10px 0 8px;border-top:1.5px solid var(--line)}
 .both .fee div{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:7px 0;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.6}
 .both .fee dt{color:var(--ink2)}
 .both .fee dd{flex:none;margin:0;font-weight:700;color:var(--ink)}
+.both .fee div:has(.n){flex-wrap:wrap;row-gap:4px}
+.both .fee .n{flex:0 0 100%;padding-bottom:3px;font-size:14px;font-weight:400;line-height:1.7;color:var(--ink2)}
 @media(max-width:359px){.both .fee div{gap:6px;font-size:14px}}
 @media(min-width:600px){.both .wa ul{grid-template-columns:1fr 1fr}.both .wa{padding:20px}.both .so{padding:26px 28px 28px}}
 /* よくある質問の形。右の「＋」は、開くと「−」になる。中に置いた図は、番号の丸を外す */
