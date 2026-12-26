@@ -2,6 +2,7 @@
 // 答えは form.js が Google フォームに送り、回答シートに入る。
 // 選択肢の文字は、form.js の Q と同じにしておくこと（違うと送れない）。
 // 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しにまだ対応していないため）。画面にも、送る答えにも出ない。
+// 質問に d を書くと、質問のすぐ下に、短い説明が小さく出る（書かなければ、何も出ない）。
 import { FORM, mailFix, mailOk, submit } from './form.js';
 const REF = window.STEADY_REF || '';
 const PAGES = [
@@ -30,7 +31,8 @@ const ready = (n = page) => {
   return P.contact ? mailOk(A.email) && !!A.name?.trim() && A.adult && A.agree : P.q.every(q => !q.must || A[q.k]);
 };
 const show = s => s.replaceAll('|', '<wbr>'), plain = s => s.replaceAll('|', '');
-const opts = q => `<fieldset><legend>${show(q.t)}</legend><div class="opts ${q.c || ''}">${q.o.map(o => `<label class="opt"><input type="radio" name="${q.k}" value="${plain(o)}" ${A[q.k] === plain(o) ? 'checked' : ''}><span class="mk"></span><span>${show(o)}</span></label>`).join('')}</div></fieldset>`;
+const hint = q => (q.d ? `<p class="hint" id="${q.k}-d">${show(q.d)}</p>` : '');
+const opts = q => `<fieldset${q.d ? ` aria-describedby="${q.k}-d"` : ''}><legend>${show(q.t)}</legend>${hint(q)}<div class="opts ${q.c || ''}">${q.o.map(o => `<label class="opt"><input type="radio" name="${q.k}" value="${plain(o)}" ${A[q.k] === plain(o) ? 'checked' : ''}><span class="mk"></span><span>${show(o)}</span></label>`).join('')}</div></fieldset>`;
 const contact = () => `
   <label class="field"><span class="lb">メールアドレス</span><input class="in" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="200" aria-describedby="mail-err" value="${esc(A.email)}"></label>
   <div id="mail-err" role="alert"></div>
