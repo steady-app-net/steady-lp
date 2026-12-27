@@ -29,7 +29,9 @@ echo "「$P」を使います。全部で5分ほどかかります。"
 
 echo "1/4 使う機能を有効にしています。"
 gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com cloudresourcemanager.googleapis.com \
-  serviceusage.googleapis.com firebase.googleapis.com firebasehosting.googleapis.com --quiet
+  serviceusage.googleapis.com firebase.googleapis.com firebasehosting.googleapis.com firestore.googleapis.com firebaserules.googleapis.com --quiet
+# 開いた回数を数える場所。東京に、無料の分だけで作る。書き込みの決まり（firestore.rules）が入るまでは、だれも読み書きできない
+have gcloud firestore databases describe --database '(default)' || gcloud firestore databases create --location asia-northeast1 --quiet
 
 echo "2/4 GitHub から入れるようにしています。"
 account() { # 名前 説明 役割…
@@ -37,8 +39,8 @@ account() { # 名前 説明 役割…
   have gcloud iam service-accounts describe "$a" || gcloud iam service-accounts create "$1" --display-name "$2" --quiet
   for r in "${@:3}"; do retry gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$a" --role "$r" --condition None --quiet; done
 }
-account github-publish "GitHub から公開" roles/firebasehosting.admin roles/serviceusage.serviceUsageConsumer roles/serviceusage.apiKeysViewer
-account github-check "GitHub から状態を見る" roles/firebasehosting.viewer
+account github-publish "GitHub から公開" roles/firebasehosting.admin roles/serviceusage.serviceUsageConsumer roles/serviceusage.apiKeysViewer roles/firebaserules.admin
+account github-check "GitHub から状態を見る" roles/firebasehosting.viewer roles/datastore.viewer
 
 POOL=(--location global --workload-identity-pool github)
 have gcloud iam workload-identity-pools describe github --location global ||

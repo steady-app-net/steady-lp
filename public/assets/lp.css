@@ -164,4 +164,4 @@ footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
 @media(max-width:380px){.f100 strong{font-size:18px}}
 @media(max-width:340px){.f100 strong{font-size:16.5px}}
 @media(max-height:720px){.f100{margin-top:14px;padding:10px 12px 11px}}
-@media(max-height:600px){.first100-open .hero .pick{margin-top:-72px}}
+@media(max-height:600px){.first100-open .hero .pick{margin-top:-72px}.first100-closed .hero .pick{margin-top:-32px}}

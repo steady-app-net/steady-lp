@@ -3,20 +3,22 @@
 // 選択肢の文字は、form.js の Q と同じにしておくこと（違うと送れない）。
 // 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しにまだ対応していないため）。画面にも、送る答えにも出ない。
 // 質問に d を書くと、質問のすぐ下に、短い説明が小さく出る（書かなければ、何も出ない）。
+// 質問に n を書くと、その答えを選んだ時だけ、選択肢のすぐ下に説明が出る。1つの文を、1つの段落にする。
 import { mailFix, mailOk, submit } from './form.js';
 const REF = window.STEADY_REF || '';
 const PAGES = [
   { h: 'あなたのことを<br>教えてください', q: [
-    { k: 'gender', t: '性別', c: 'c3', must: true, o: ['女性', '男性', 'その他'] },
+    { k: 'gender', t: '性別', d: 'はじめは、|女性と|男性の|ご紹介だけを|行う|予定です。', c: 'c3', must: true, o: ['女性', '男性', 'その他'] },
     { k: 'age', t: '年齢', c: 'c2', must: true, o: ['27歳以下', '28〜30歳', '31〜34歳', '35〜38歳', '39歳以上'] },
-    { k: 'area', t: 'お住まい', c: 'c2', must: true, o: ['東京23区', '東京都|（23区以外）', '神奈川県', '埼玉県', '千葉県', 'その他'] }] },
+    { k: 'area', t: 'お住まい', c: 'c2', must: true, o: ['東京23区', '東京都|（23区以外）', '神奈川県', '埼玉県', '千葉県', 'その他'],
+      n: { その他: ['はじめは、|東京・|神奈川・|埼玉・|千葉で|会える方から|ご紹介します。', '会いに|行くのが|難しい方には、|お住まいの|地域で|始めることが|決まったら、|メールで|お知らせします。'] } }] },
   { h: '相手探しのことを<br>聞かせてください', skip: true, q: [
     { k: 'status', t: '今の|お相手探しの|状況に、一番|近いものは|どれですか？', o: ['真剣に探している', 'いい人がいれば会いたい', '今は探していない'] },
     { k: 'apps', t: 'マッチングアプリを|使ったことは|ありますか？', c: 'c2', o: ['今|使っている', '前に|使っていた', '使った|ことがない'] },
     { k: 'tired', t: 'マッチングアプリや|婚活で、一番|疲れたことは|何ですか？', c: 'c2', o: ['相手探し', 'メッセージの|やりとり', '日程の|調整', '会ったら|考えが|違った', '写真や|条件で|判断される'] }] },
   { h: 'Steady のことを<br>聞かせてください', skip: true, q: [
     { k: 'like', t: 'Steady で|一番|ひかれた|ところは|どこですか？', o: ['Steady が相手を選んでくれる', '価値観を先に伝えられる', '日程の調整がいらない', 'いいねを送らなくていい', '会ったあとの振り返りがある'] },
-    { k: 'price', t: '料金は、入会時に|3,000円、会う日が|決まった|ご紹介1回に|つき|3,000円の|予定です。どう感じますか？', d: 'ご自分が|見送ったときは1,500円、|お相手だけが見送ったときは0円です。', o: ['この料金なら払ってもよい', '内容しだい', '高いと感じる'] },
+    { k: 'price', t: '料金は、入会時に|3,000円、会う日が|決まった|ご紹介1回につき|3,000円の|予定です。どう感じますか？', d: 'ご自分が|見送ったときは1,500円、|お相手だけが見送ったときは0円です。', o: ['この料金なら払ってもよい', '内容しだい', '高いと感じる'] },
     { k: 'talk', t: '30分ほど|オンラインで、お話を|聞かせて|いただけますか？', o: ['はい、協力できます', '今回は見送ります'] },
     // リンクから来た経路が分かっているときは聞かない
     ...(REF ? [] : [{ k: 'source', t: 'Steady をどこで知りましたか？', c: 'c2', o: ['Instagram', 'X', 'TikTok', 'YouTube', '知人から', '検索'] }])] },
@@ -32,7 +34,8 @@ const ready = (n = page) => {
 };
 const show = s => s.replaceAll('|', '<wbr>'), plain = s => s.replaceAll('|', '');
 const hint = q => (q.d ? `<p class="hint" id="${q.k}-d">${show(q.d)}</p>` : '');
-const opts = q => `<fieldset${q.d ? ` aria-describedby="${q.k}-d"` : ''}><legend>${show(q.t)}</legend>${hint(q)}<div class="opts ${q.c || ''}">${q.o.map(o => `<label class="opt"><input type="radio" name="${q.k}" value="${plain(o)}" ${A[q.k] === plain(o) ? 'checked' : ''}><span class="mk"></span><span>${show(o)}</span></label>`).join('')}</div></fieldset>`;
+const note = q => (q.n?.[A[q.k]] || []).map(t => `<p>${show(t)}</p>`).join('');
+const opts = q => `<fieldset${q.d ? ` aria-describedby="${q.k}-d"` : ''}><legend>${show(q.t)}</legend>${hint(q)}<div class="opts ${q.c || ''}">${q.o.map(o => `<label class="opt"><input type="radio" name="${q.k}" value="${plain(o)}" ${A[q.k] === plain(o) ? 'checked' : ''}><span class="mk"></span><span>${show(o)}</span></label>`).join('')}</div>${q.n ? `<div class="note" data-note="${q.k}" role="status">${note(q)}</div>` : ''}</fieldset>`;
 // 何度押しても送れない時に使うメール。アドレスを押すと、登録に要る答えが入ったメールが開く。届いたら、運営がこの画面から代わりに登録する
 const MAIL = 'info@steady-app.net';
 const mailTo = () => `mailto:${MAIL}?subject=${encodeURIComponent('Steady の先行登録')}&body=${encodeURIComponent([
@@ -57,11 +60,19 @@ function draw() {
     <main><h1 tabindex="-1">${P.h}</h1>${P.skip ? '<p class="sub">答えたいものだけ、お答えください。</p>' : ''}
     <form novalidate>${P.q.map(opts).join('')}${last ? contact() : ''}
       <div class="msg" role="alert"></div>
+      ${page ? '' : '<p class="pol"><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></p>'}
       ${P.skip && !PAGES[page + 1].contact ? '<button class="skip" type="button">連絡先の入力へ進む</button>' : ''}
       <div class="bar"><button class="btn ${last ? 'go' : 'pri'}" type="submit">${last ? '登録する' : '次へ'}</button></div></form></main>`;
   const f = app.querySelector('form'), b = f.querySelector('.bar .btn');
   const sync = () => { b.disabled = sending || !ready(); };
-  f.addEventListener('input', e => { const t = e.target; A[t.name] = t.type === 'checkbox' ? t.checked : t.value; sync(); });
+  // 選んだ答えの説明を出す。下のボタンのうしろに隠れる時だけ、見える所まで画面を送る
+  const tell = k => {
+    const box = f.querySelector(`[data-note="${k}"]`); if (!box) return;
+    box.innerHTML = note(P.q.find(q => q.k === k));
+    const over = box.firstChild ? box.getBoundingClientRect().bottom + 16 - f.querySelector('.bar').getBoundingClientRect().top : 0;
+    if (over > 0) scrollBy({ top: over, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+  };
+  f.addEventListener('input', e => { const t = e.target; A[t.name] = t.type === 'checkbox' ? t.checked : t.value; sync(); tell(t.name); });
   f.addEventListener('submit', e => { e.preventDefault(); if (!ready() || sending) return; last ? send(f, sync) : go(page + 1); });
   // メールアドレスの形が違うときは、入力を終えた所で伝える（「登録する」が薄いままの理由になる）
   const mail = f.querySelector('[name=email]'), mailErr = f.querySelector('#mail-err');
@@ -107,10 +118,10 @@ async function send(f, sync) {
 }
 function done() {
   history.replaceState({ page: 0, d: depth() }, '');
-  const mail = esc(mailFix(A.email));
+  const mail = esc(mailFix(A.email)), far = A.area === 'その他'; // 首都圏以外の方には、お住まいの地域で始める時にもお知らせする
   for (const k of Object.keys(A)) delete A[k];
   app.innerHTML = `<main class="done"><svg class="bow" width="134" height="105" viewBox="0 0 161 126" aria-hidden="true"><g transform="translate(-19.5 -30.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"><path pathLength="1" stroke="#f0527f" d="M100 80 C82 48, 34 38, 34 66 C34 94, 78 96, 100 80"/><path pathLength="1" stroke="#4fb6e6" d="M100 80 C118 48, 166 38, 166 66 C166 94, 122 96, 100 80"/><path pathLength="1" stroke="#f0527f" d="M100 82 C90 102, 76 124, 64 142"/><path pathLength="1" stroke="#4fb6e6" d="M100 82 C110 102, 124 124, 136 142"/></g></svg>
-    <h1 tabindex="-1">ご登録ありがとうございます</h1><p>サービスが始まるときに、<br><b>${mail}</b>&nbsp;に<br>ご案内をお送りします。</p><a class="btn ghost" href="/">トップへ戻る</a></main>`;
+    <h1 tabindex="-1">ご登録ありがとうございます</h1><p>${far ? 'サービスが始まるときや、<br>お住まいの地域で始めることが<br>決まったときに、' : 'サービスが始まるときに、'}<br><b>${mail}</b>&nbsp;に<br>ご案内をお送りします。</p><a class="btn ghost" href="/">トップへ戻る</a></main>`;
   scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true });
 }
 history.replaceState({ page: 0, d: depth() }, '');
