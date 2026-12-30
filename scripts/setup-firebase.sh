@@ -40,7 +40,7 @@ account() { # 名前 説明 役割…
   for r in "${@:3}"; do retry gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$a" --role "$r" --condition None --quiet; done
 }
 account github-publish "GitHub から公開" roles/firebasehosting.admin roles/serviceusage.serviceUsageConsumer roles/serviceusage.apiKeysViewer roles/firebaserules.admin
-account github-check "GitHub から状態を見る" roles/firebasehosting.viewer roles/datastore.viewer
+account github-check "GitHub から状態を見る" roles/firebasehosting.viewer # Firestore を読む役は setup-kanri.sh が別に作る。どの枝からでも使えるこの役には、付けない
 
 POOL=(--location global --workload-identity-pool github)
 have gcloud iam workload-identity-pools describe github --location global ||

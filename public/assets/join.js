@@ -1,10 +1,10 @@
 // 先行登録。4画面（あなたのこと → 相手探し → Steadyのこと → 連絡先）。
-// 答えは form.js が Google フォームに送り、回答シートに入る。
-// 選択肢の文字は、form.js の Q と同じにしておくこと（違うと送れない）。
+// 答えは send.js が Firebase に送る。
+// 選択肢の文字は、send.js の Q と firestore.rules と同じにしておくこと（違うと送れない）。
 // 文の中の | は、折り返してよい所の印（iPhone は文節での折り返しにまだ対応していないため）。画面にも、送る答えにも出ない。
 // 質問に d を書くと、質問のすぐ下に、短い説明が小さく出る（書かなければ、何も出ない）。
 // 質問に n を書くと、その答えを選んだ時だけ、選択肢のすぐ下に説明が出る。1つの文を、1つの段落にする。
-import { mailFix, mailOk, submit } from './form.js';
+import { mailFix, mailOk, submit } from './send.js';
 const REF = window.STEADY_REF || '';
 const PAGES = [
   { h: 'あなたのことを<br>教えてください', q: [
