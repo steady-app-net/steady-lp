@@ -105,6 +105,15 @@ details p{padding:0 0 20px;color:var(--ink2);font-size:15.5px}
 details p:not(:last-child){padding-bottom:10px}
 
 /* 先行登録 */
+/* 記事の札。記事の一覧（column/column.css の .more-a）と同じ形 */
+.more-a{list-style:none;padding:0;display:grid;gap:10px;max-width:760px;margin:44px auto 0;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.more-a a{display:grid;grid-template-columns:46px 1fr 10px;gap:14px;align-items:center;padding:16px 18px 16px 16px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);text-decoration:none}
+.more-a a:hover{box-shadow:inset 0 0 0 1.5px var(--pt)}
+.more-a a::after{content:"";width:8px;height:8px;border:solid #b9bcc9;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.more-a .ic{width:46px;height:46px;border-radius:14px;background:var(--pl);color:var(--pt);display:grid;place-items:center}
+.more-a .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.more-a b{display:block;font-size:16.5px;line-height:1.55}
+.more-a small{display:block;margin-top:2px;font-size:14px;line-height:1.6;color:var(--ink2);text-wrap:balance}
 .join{text-align:center}
 .join .bow{margin:0 auto 18px}
 .join .btn{margin-top:28px;width:min(100%,360px)}
@@ -114,6 +123,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 footer img{height:30px;display:block;margin-right:auto}
 footer a{color:var(--ink2);text-decoration:none}
 footer .age{flex-basis:100%;font-weight:700;color:var(--ink2)}
+footer .sns{flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin:0}
+footer .sns a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
