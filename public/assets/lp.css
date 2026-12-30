@@ -23,6 +23,8 @@ br.sp{display:none}
 .hero h1{font-size:clamp(31px,5.4vw,60px);letter-spacing:.01em;line-height:1.5;margin-top:14px;animation:up .6s 1.1s both}
 .hero .btn{margin-top:34px;width:min(100%,360px);animation:up .6s 1.25s both}
 .hero .when{margin-top:16px;font-size:14px;color:var(--mute);animation:up .6s 1.35s both}.hero .when .ib{display:inline-block}
+@media(min-width:900px){.hero .when br{display:none}}
+@media(max-width:374px){.hero h1{font-size:8.4vw}}
 .pick{position:relative;width:390px;max-width:100vw;height:330px;flex:none}
 .pick .pk{position:absolute;inset:0;transform-origin:50% 0}
 .pick .pk::before{content:"";position:absolute;left:calc(50% - 100px);top:150px;width:200px;height:140px;border-radius:50%;background:var(--grad);filter:blur(46px);opacity:0;animation:pkGlow .8s 1.2s forwards,pkGlowOff .5s 2.5s forwards}
@@ -156,7 +158,7 @@ footer .cp{flex-basis:100%;text-align:right}
 @media(max-width:350px){
  .ba .was{column-gap:6px;padding-right:12px}.ba .was img{width:64px}.ba .was .x{font-size:15px}
  .ba .now .y br{display:none}.ba h4{font-size:5.9vw}
- .hero h1{font-size:8.4vw}.fee .v{font-size:32px}
+ .fee .v{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(min-width:700px){h2{font-size:clamp(28px,4.2vw,42px)}}
