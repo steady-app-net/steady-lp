@@ -3,7 +3,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import { GoogleAuthProvider, browserSessionPersistence, deleteUser, getAuth, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 
-const APP = { apiKey: '', authDomain: 'steady-lp.firebaseapp.com', projectId: 'steady-lp' }; // apiKey は、Firebase に登録したウェブアプリの値
+const APP = { apiKey: 'AIzaSyDP519pfwoApQPn7mJYGr3u0PMJlcEdQcw', authDomain: 'steady-lp.firebaseapp.com', projectId: 'steady-lp' }; // apiKey は、Firebase に登録したウェブアプリの値
 const DB = 'projects/steady-lp/databases/(default)/documents', API = 'https://firestore.googleapis.com/v1/' + DB;
 const FIRST = 100; // はじめの100人の特典
 const ASKED = { status: 'お相手探しの状況', apps: 'マッチングアプリを使ったこと', tired: '一番疲れたこと', like: '一番ひかれたところ', price: '料金について', talk: '30分ほどのお話', source: 'どこで知ったか', ref: 'リンクの名前', v: '質問の版' };
