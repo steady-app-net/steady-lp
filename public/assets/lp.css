@@ -22,7 +22,7 @@ br.sp{display:none}
 .hero{min-height:100svh;padding:64px 22px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .hero h1{font-size:clamp(31px,5.4vw,60px);letter-spacing:.01em;line-height:1.5;margin-top:14px;animation:up .6s 1.1s both}
 .hero .btn{margin-top:34px;width:min(100%,360px);animation:up .6s 1.25s both}
-.hero .when{margin-top:16px;font-size:14px;color:var(--mute);animation:up .6s 1.35s both}
+.hero .when{margin-top:16px;font-size:14px;color:var(--mute);animation:up .6s 1.35s both}.hero .when .ib{display:inline-block}
 .pick{position:relative;width:390px;max-width:100vw;height:330px;flex:none}
 .pick .pk{position:absolute;inset:0;transform-origin:50% 0}
 .pick .pk::before{content:"";position:absolute;left:calc(50% - 100px);top:150px;width:200px;height:140px;border-radius:50%;background:var(--grad);filter:blur(46px);opacity:0;animation:pkGlow .8s 1.2s forwards,pkGlowOff .5s 2.5s forwards}
@@ -182,3 +182,11 @@ footer .cp{flex-basis:100%;text-align:right}
 @media(max-width:340px){.f100 strong{font-size:16.5px}}
 @media(max-height:720px){.f100{margin-top:14px;padding:10px 12px 11px}}
 @media(max-height:600px){.first100-open .hero .pick{margin-top:-72px}.first100-closed .hero .pick{margin-top:-32px}}
+
+/* 開発中の画面（12/30）。絵の場面と見分けがつくように、スマホの枠に入れ、断りの文を画面の上に置く */
+.dev{text-align:center}.dev h2{margin:0}.dev .dn{margin:16px auto 0;font-size:16px;line-height:1.7;color:var(--ink2)}.dev .dn .ib{display:inline-block}.dev .dn b{display:block;font-weight:700;color:var(--ink)}.dev video{display:block;width:min(300px,78vw);height:auto;margin:26px auto 0}
+.dev.a{max-width:440px;margin:20px auto 0;padding:34px 0 30px;border-radius:26px;background:#fff;box-shadow:0 34px 60px -44px rgba(60,40,90,.4)}.dev.a h2{font-size:clamp(22px,6.35vw,27px)}
+.sou h2+.ba{margin-top:36px}
+/* noteの入口 */
+.more-a .nt a{padding:20px 18px 20px 16px;background:var(--pl);box-shadow:none}.more-a .nt a:hover{box-shadow:inset 0 0 0 1.5px var(--pt)}.more-a .nt .ic{background:#fff}.more-a .nt b{font-size:17px;font-weight:900}.more-a .nt .ib{display:inline-block}
+@media(min-width:861px){.dev.a{max-width:960px;padding:36px 44px}.dev.a .wrap{display:grid;grid-template-columns:1fr 300px;grid-template-rows:1fr auto auto 1fr;column-gap:44px;max-width:none;padding:0;text-align:left}.dev.a h2{grid-area:2/1;font-size:32px;text-align:left}.dev.a .dn{grid-area:3/1;margin:14px 0 0}.dev.a video{grid-area:1/2/5;margin:0}}
