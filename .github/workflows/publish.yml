@@ -1,8 +1,9 @@
-# 先行登録の画面が、いまの Google フォームと合っているかを確かめ、main に入ったら Firebase Hosting に公開する。
-#   check   プルリクエスト、main に入ったとき、毎朝7時台（日本時間）。合わなくなると、GitHub から失敗のメールが届く。
+# 先行登録が届く形になっているかを確かめ、main に入ったら Firebase Hosting に公開する。
+#   check   プルリクエスト、main に入ったとき、毎朝7時台（日本時間）。毎朝は、本物の Firestore の確かめる場所に1件送り、受け付けるかも見る（登録にはならない）。
+#           届かなくなると、GitHub から失敗のメールが届く。
 #   ready   プルリクエストのたびに、Firebase に入れるか、steady-app.net の切り替えの用意がどこまで進んだかを見る。公開はしない。
-#   deploy  main に入ったときだけ。公開したあと、全部のページが、このリポジトリのファイルと同じかを確かめる。
-#           そのあと、開いた回数を数える場所の決まり（firestore.rules）を入れる。
+#   deploy  main に入ったときだけ。先に、先行登録と開いた回数の決まり（firestore.rules）を入れ、登録を受け付けるかを確かめる。
+#           そのあと公開し、全部のページが、このリポジトリのファイルと同じかを確かめる。
 # ready と deploy は、.github/firebase.env に値が入ってから動く。
 name: publish
 on:
@@ -22,7 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/check-form.mjs
+      - run: node scripts/check-join.mjs ${{ github.event_name == 'schedule' && 'send' || '' }}
+      # firestore.rules が、書いてあるとおりに動くかを、手元の Firestore で確かめる
+      - if: github.event_name != 'schedule'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - if: github.event_name != 'schedule'
+        run: npx --yes firebase-tools@14.27.0 emulators:exec --only firestore --project steady-lp 'node scripts/test-rules.mjs'
   ready:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -69,6 +76,13 @@ jobs:
           project_id: ${{ steps.v.outputs.FIREBASE_PROJECT }}
           workload_identity_provider: ${{ steps.v.outputs.GCP_PROVIDER }}
           service_account: ${{ steps.v.outputs.GCP_ACCOUNT }}
+      # 先行登録と、開いた回数の決まり（firestore.rules）を入れる。中身が前と同じなら、何も変わらない。しまう場所は東京に作ってある
+      - if: steps.v.outputs.FIREBASE_PROJECT != ''
+        run: |
+          npx --yes firebase-tools@16.0.1 deploy --only firestore:rules --project "$PROJECT" --non-interactive
+          node scripts/check-join.mjs send
+        env:
+          PROJECT: ${{ steps.v.outputs.FIREBASE_PROJECT }}
       - if: steps.v.outputs.FIREBASE_PROJECT != ''
         run: |
           npx --yes firebase-tools@16.0.1 deploy --only hosting --project "$PROJECT" --non-interactive
@@ -76,8 +90,3 @@ jobs:
         env:
           PROJECT: ${{ steps.v.outputs.FIREBASE_PROJECT }}
           SITE: ${{ steps.v.outputs.LP_SITE }}
-      # 開いた回数を数える場所の決まり（firestore.rules）を入れる。中身が前と同じなら、何も変わらない。数える場所は東京に作ってある
-      - if: steps.v.outputs.FIREBASE_PROJECT != ''
-        run: npx --yes firebase-tools@16.0.1 deploy --only firestore:rules --project "$PROJECT" --non-interactive
-        env:
-          PROJECT: ${{ steps.v.outputs.FIREBASE_PROJECT }}
