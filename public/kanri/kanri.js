@@ -1,7 +1,7 @@
 // 先行登録の一覧。Google でログインした方のうち、番号を足した運営だけが読める（firestore.rules の owner）。ここに入れる値は、どれも秘密の値ではない。
 // 開くと、同じメールアドレスの2回目に印を付け、確かめた日時を残す。人数だけを数える仕事（steady-mvp の scripts/join-counts.mjs）が、その印を見る。
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import { GoogleAuthProvider, browserSessionPersistence, getAuth, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { GoogleAuthProvider, browserSessionPersistence, deleteUser, getAuth, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 
 const APP = { apiKey: '', authDomain: 'steady-lp.firebaseapp.com', projectId: 'steady-lp' }; // apiKey は、Firebase に登録したウェブアプリの値
 const DB = 'projects/steady-lp/databases/(default)/documents', API = 'https://firestore.googleapis.com/v1/' + DB;
@@ -11,12 +11,25 @@ const ASKED = { status: 'お相手探しの状況', apps: 'マッチングアプ
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const when = t => new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
-let auth, rows = [], find = '';
+let auth, rows = [], find = '', say = ''; // say は、ログアウトしたあとの画面に出す文
 
 async function call(path, body) {
   const r = await fetch(API + path, { method: body ? 'POST' : 'GET', credentials: 'omit', headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken() }, body: body && JSON.stringify(body) });
   if (!r.ok) throw Object.assign(new Error('Firestore ' + r.status), { status: r.status });
   return r.json();
+}
+
+// 書類があるかどうか。無いときだけ false。電波が無い時などは、失敗にする
+const has = path => call(path).then(() => true, e => { if (e.status === 404) return false; throw e; });
+
+// 見られない方。お名前とメールアドレスが、ログインの記録に残らないように、その方のアカウントを消してから、ログアウトする。
+// 一覧を開ける人が決まるまでは消さない（scripts/setup-kanri.sh が、ログインの記録から、その方の番号を読むため）
+async function leave(user) {
+  const ready = await has('/joincheck/ready');
+  say = ready ? 'このアカウントでは見られません。運営のアカウントでログインしてください。' : 'まだ、一覧を開ける人が決まっていません。このアカウントで開けるようにするには、scripts/setup-kanri.sh を流してください。';
+  if (ready) await deleteUser(user).catch(() => {});
+  await signOut(auth);
+  login(say);
 }
 
 // 読む。登録の早い順に並べ、番号を付ける。テストと2回目には付けない。取り消した方の番号は、空いたまま残す
@@ -89,8 +102,7 @@ const login = (note = '') => { app.innerHTML = `<div class="login"><h1>先行登
 app.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   const box = b.closest('details'), r = box && rows.find(x => x.key === box.dataset.key);
-  if ('in' in b.dataset) signInWithPopup(auth, new GoogleAuthProvider()).catch(() => wrong('ログインできませんでした。もう一度押してください。'));
-  else if ('out' in b.dataset) { rows = []; find = ''; signOut(auth); }
+  if ('in' in b.dataset) { say = ''; signInWithPopup(auth, new GoogleAuthProvider()).catch(() => wrong('ログインできませんでした。もう一度押してください。')); } else if ('out' in b.dataset) { rows = []; find = ''; signOut(auth); }
   else if ('csv' in b.dataset) csv();
   else if ('cancel' in b.dataset) b.outerHTML = `<div class="ask"><p>${esc(r.name)}さんのお名前、メールアドレス、答えを消します。消したものは、元に戻せません。</p><div><button class="small yes" type="button" data-yes>消して、取り消す</button><button class="small" type="button" data-no>戻る</button></div></div>`;
   else if ('no' in b.dataset) b.closest('.ask').outerHTML = '<button class="small" type="button" data-cancel>登録を取り消す</button>';
@@ -105,11 +117,11 @@ else {
   auth = getAuth(initializeApp(APP));
   await setPersistence(auth, browserSessionPersistence); // ブラウザのタブを閉じると、ログアウトする
   onAuthStateChanged(auth, async user => {
-    if (!user) return login();
+    if (!user) return login(say);
     app.innerHTML = '<p class="wait">読み込んでいます。</p>';
-    try { await load(); draw(); } catch (e) {
-      if (e.status === 403) { const { uid } = user; await signOut(auth); login(`このアカウントでは見られません。運営のアカウントでログインしてください。<br>このアカウントの番号は ${esc(uid)} です。`); }
-      else { draw(); wrong('一覧を読めませんでした。電波を確かめて、開き直してください。'); }
-    }
+    try {
+      if (!await has('/admin/' + user.uid)) return await leave(user);
+      await load(); draw();
+    } catch { draw(); wrong('一覧を読めませんでした。電波を確かめて、開き直してください。'); }
   });
 }

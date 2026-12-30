@@ -72,6 +72,15 @@ is('確かめた日時を残す', await commit(seen, OWNER), 200); is('外から
 is('確かめる場所に送る', await put(toDoc({ ...person, name: 'テスト' }), 'joincheck/daily'), 200);
 is('確かめる場所に、もう一度送る', await put(toDoc({ ...person, name: 'テスト 2' }), 'joincheck/daily'), 200);
 is('確かめる場所を読む', (await get('joincheck/daily')).s, 403);
+is('確かめる場所に、本当のお名前で送る', await put(base, 'joincheck/daily'), 403);
+
+// 一覧を開ける人
+is('自分の番号があるか', (await get('admin/unei', OWNER)).s, 200); is('番号が無い方の、自分の番号', (await get('admin/hoka', login('hoka'))).s, 404);
+is('ほかの方が、運営の番号を読む', (await get('admin/unei', login('hoka'))).s, 403); is('外から、運営の番号を読む', (await get('admin/unei')).s, 403); is('運営が、番号の一覧を読む', (await get('admin', OWNER)).s, 403);
+is('一覧を開ける人が決まる前', (await get('joincheck/ready', login('hoka'))).s, 404);
+const ready = [{ update: { name: `${DB}/joincheck/ready`, fields: {} } }];
+is('決まったことを、外から書く', await commit(ready), 403); is('決まったことを、運営が画面から書く', await commit(ready, OWNER), 403);
+is('決まったことを、管理の画面から書く', await commit(ready, { Authorization: 'Bearer owner' }), 200); is('決まったあと', (await get('joincheck/ready', login('hoka'))).s, 200);
 
 // 開いた回数
 const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), old = new Date(Date.now() - 48 * 3600e3).toISOString().slice(0, 10);

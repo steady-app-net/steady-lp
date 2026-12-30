@@ -24,12 +24,16 @@ service cloud.firestore {
       allow update: if owner() && request.resource.data.at == resource.data.at && request.resource.data.mark in ['ok', 'dup', 'cancel']
         && (request.resource.data.keys().hasOnly(['at', 'mark']) || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mark']));
     }
-    // 毎朝と、公開したあとに、登録が届く形になっているかを確かめる所。登録には数えない。だれも読めない
-    match /joincheck/daily { allow create, update: if entry(request.resource.data); }
+    // 毎朝と、公開したあとに、登録が届く形になっているかを確かめる所。登録には数えない。だれも読めない。お名前が「テスト」で始まるものだけを受ける（本当のお名前が、ここに残らないように）
+    match /joincheck/daily { allow create, update: if entry(request.resource.data) && 'test' in request.resource.data; }
     // 運営が、登録の一覧を最後に確かめた日時
     match /joincheck/seen { allow read: if owner(); allow create, update: if owner() && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time; }
 
-    // 運営。Google でログインした方のうち、admin の中に、その方の番号（uid）があるときだけ。admin は、外からは読めず、足せない（scripts/setup-kanri.sh で足す）
+    // 一覧を開ける人が決まったかどうか。中身は空。決まったあとは、ほかの方がログインすると、画面がその方のログインの記録を消す
+    match /joincheck/ready { allow get: if true; }
+
+    // 運営。Google でログインした方のうち、admin の中に、その方の番号（uid）があるときだけ。admin は、外からは足せない（scripts/setup-kanri.sh で足す）。読めるのは、自分の番号があるかどうかだけ
+    match /admin/{uid} { allow get: if request.auth != null && request.auth.uid == uid; }
     function owner() {
       return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com' && exists(/databases/$(db)/documents/admin/$(request.auth.uid));
     }

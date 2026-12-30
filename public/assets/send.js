@@ -49,8 +49,8 @@ export const COMMIT = `https://firestore.googleapis.com/v1/${DB}:commit`;
 
 // 送れなかったあとに、同じ答えでもう一度押した時は、同じ番号で送る。1回目が届いていても、2件にならない
 let last = { key: '', id: '' };
-// 本物のアドレスのほかで開いた画面（手元や、確かめる時）からは、確かめる場所に送る。登録にはならない
-const path = id => (/^(www\.)?steady-app\.net$/.test(location.hostname) ? 'join/' + id : 'joincheck/daily');
+// 公開しているアドレスのほかで開いた画面（手元や、確かめる時）からは、確かめる場所に送る。登録にはならず、お名前が「テスト」で始まるものだけが通る
+const path = id => (/^((www\.)?steady-app\.net|steady-lp\.(web\.app|firebaseapp\.com))$/.test(location.hostname) ? 'join/' + id : 'joincheck/daily');
 
 // 送る。電波が無い、つながらない、20秒待っても返事が無い、受け付けられなかった、のどれでも失敗になる
 export async function submit(b, ref) {
