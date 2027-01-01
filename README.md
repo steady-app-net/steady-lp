@@ -9,8 +9,9 @@ https://steady-app.net で公開しているページ（静的HTML）と、先�
 - `public/join/` … 先行登録の画面。中身は `assets/join.js` と `assets/join.css`
 - `public/privacy.html` … プライバシーポリシー
 - `public/404.html` … 無いアドレスを開いたときの画面
-- `public/img/was-1〜6.svg`、`now-1〜6.svg` … 6つの場面の絵。was が「今まで」の小さな灰色の絵、now が「これから」の二人の絵
-- `public/assets/lp-art.js` … 「これから」の6つの絵を、画面に入ったときに動かす
+- `public/img/was-1〜7.svg`、`now-1〜7.svg` … 7つの場面の絵。7つ目は、料金のすぐ上の結婚相談所の場面。was が「今まで」の小さな灰色の絵、now が「これから」の二人の絵
+- `public/assets/lp-art.js` … 「これから」の7つの絵を、画面に入ったときに動かす
+- `public/img/shop.mp4`、`shop.webp` … 開発中の画面（お店を選ぶ所）。見えている間だけ流し、動きを減らす設定の端末には、止まった絵だけを出す
 - `public/assets/send.js` … 先行登録の答えを、ブラウザから Firebase の Firestore（東京）に直接送る
 - `public/kanri/` … 登録した方の一覧。運営がログインした時だけ読める
 - `firestore.rules` … だれが、何を、書けるか、読めるか。外からは、先行登録を足すことと、開いた回数を1つ増やすことだけができる
@@ -34,15 +35,15 @@ https://steady-app.net で公開しているページ（静的HTML）と、先�
 
 `www.steady-app.net` は、前の公開先（Netlify）が steady-app.net に送っています。前の公開先をやめる前に、こちらも Firebase に移します。
 
-## 6つの場面の絵
+## 7つの場面の絵
 
 「これから」の絵は、半分ほど画面に入ると動き出し、3〜4秒で止まります。動きは `public/assets/lp-art.js` に書いてあります。
-`now-1〜6.svg` は、動き終わった形と同じ絵です。動きを減らす設定の端末と、JavaScript が動かない所では、この絵がそのまま出ます。
+`now-1〜7.svg` は、動き終わった形と同じ絵です。動きを減らす設定の端末と、JavaScript が動かない所では、この絵がそのまま出ます。
 
 絵を直すときは、両方をそろえます。
 
 1. `lp-art.js` の場面を直す。
-2. `now-1〜6.svg` を作り直す。絵の中の文字は線の形にしてあるので、文字を直したときも作り直す。道具は、プロジェクトの共有フォルダの `steady-lp/1224-futari-no-e/作り/` にある。
+2. `now-1〜7.svg` を作り直す。絵の中の文字は線の形にしてあるので、文字を直したときも作り直す。道具は、プロジェクトの共有フォルダの `steady-lp/1224-futari-no-e/作り/` にある。
 3. 絵の縦と横の比（`vb`）を変えたら、`index.html` の `width` と `height` も同じ比にする。
 
 ## 折り返しの印

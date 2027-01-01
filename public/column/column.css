@@ -22,7 +22,7 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;transition:transform .1s,opacity .2s}
 .btn:active{transform:scale(.98)}
 .btn.pri{background:var(--pt);color:#fff;box-shadow:0 10px 22px -12px rgba(211,56,102,.9)}
-.btn.go{background:var(--grad);color:#fff;box-shadow:0 14px 28px -16px #b04a93}
+.btn.go{background:var(--pt);color:#fff;box-shadow:0 10px 22px -12px rgba(211,56,102,.9)}
 .bow{display:block;overflow:visible}
 
 /* 上の帯と、読み進んだ長さ */
@@ -55,7 +55,7 @@ main p,main li,main dd,main small,footer p{text-wrap:pretty}
 /* 場面ごとの章 */
 .sec{padding:64px 0 0}
 .sec+.wrap{margin-top:36px}
-.sec .no{display:block;font:600 64px/1 var(--fl);letter-spacing:-.02em;width:max-content;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec .no{display:block;font:600 64px/1 var(--fl);letter-spacing:-.02em;width:max-content;color:var(--pt)}
 .sec h2{font-size:clamp(25px,7.2vw,34px);margin-top:10px}
 .nb{display:inline-block}
 .txt{margin-top:22px}

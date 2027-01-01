@@ -78,7 +78,10 @@
     return g(0, 120, 1, cafe, `<g fill="#e3b79c"><rect x="172" y="1120" width="150" height="214" rx="46"/><rect x="698" y="1120" width="150" height="214" rx="46"/></g>${g(262 - far * 420, 1000, 1, 1, body(W, 6, 0))}${g(758 + far * 420, 1000, 1, 1, body(M, -6, 0))}<rect x="100" y="1330" width="820" height="34" rx="17" fill="#c98f6b"/><rect x="488" y="1364" width="44" height="220" fill="#b57d5a"/><rect x="390" y="1575" width="240" height="24" rx="12" fill="#b57d5a"/>${cup(384)}${cup(560)}${line}`)
       + rib(510, 1224, 1.2, 2.6, t) + g(510, mix(1120, 736, up), 2.25, 1, `<g transform="translate(-182 0)">${c}</g>`);
   };
-  // 4 連絡先の交換: 帰りの駅。それぞれに伺い、二人とも「また会いたい」。二人のスマホがリボンで結ばれる
+  // カレンダー。上の帯と、日にちのマス。on のマスにリボンがつく
+  const CAL = `<rect x="-146" y="-128" width="292" height="272" rx="40" fill="#fff" filter="url(#art-sh)"/><path d="M-146-62V-88a40 40 0 0 1 40-40H106a40 40 0 0 1 40 40V-62Z" fill="#8f93a8"/><path d="M-72-150V-108M72-150V-108" ${st('#b9bdcb', 18)}/>`
+    + R(6, i => i === 4 ? '' : `<rect x="${-122 + (i % 3) * 84}" y="${-42 + Math.floor(i / 3) * 88}" width="76" height="76" rx="18" fill="#e9eaf0"/>`);
+  // 4 次に会う約束: 帰りの駅。それぞれに伺い、二人とも「また会いたい」。次に会う日に、リボンがつく（12/30。前は、二人のスマホが結ばれて、連絡先を交換しているように見えた）
   const TRAIN = `<rect x="-32" y="-40" width="64" height="66" rx="16" fill="#8f93a8"/><rect x="-20" y="-26" width="40" height="24" rx="6" fill="#fff"/><circle cx="-14" cy="12" r="5" fill="#fff"/><circle cx="14" cy="12" r="5" fill="#fff"/><path d="M-20 28L-30 42M20 28L30 42" ${st('#8f93a8', 7)}/>`;
   const again = t => {
     const yes = ss(.4, .7, t), hop = -10 * Math.abs(Math.sin((t - .4) * 4)) * ss(.4, .7, t) * (1 - ss(1.2, 1.6, t));
@@ -89,7 +92,7 @@
       + g(232, 1000, 1, 1, body(W, 6, hop)) + g(788, 1000, 1, 1, body(M, -6, hop))
       + '<rect y="1326" width="1080" height="594" fill="#e6e8ef"/><rect y="1326" width="1080" height="16" fill="#d5d8e2"/><rect y="1412" width="1080" height="26" fill="#ffd97a"/>'
       + [[22, W], [986, M]].map(([x, c]) => `<rect x="${x}" y="1166" width="72" height="164" rx="18" fill="#b9bdcb"/><rect x="${x + 14}" y="1188" width="44" height="14" rx="7" fill="${c}"/>`).join('')
-      + ask(276, 1) + ask(744, -1) + pop(404, 1012, 1, 1.1, t, phone(W), -8) + pop(616, 1012, 1, 1.3, t, phone(M), 8) + rib(510, 1010, .9, 1.75, t));
+      + ask(276, 1) + ask(744, -1) + pop(510, 1168, 1.02, 1.1, t, CAL) + g(510, 1168, 1.02, ss(1.6, 1.8, t), `<rect x="-44" y="40" width="88" height="88" rx="22" fill="#fff" stroke="${PK}" stroke-width="7"/>`) + rib(510, 1256, .52, 1.75, t, 16));
   };
   // 5 お互いを知る: Steadyが一つ聞き、二人が別々に答え、同時に開く（問いと答えは、アプリの問いと同じ文）
   const open = t => {
@@ -108,7 +111,16 @@
       + pop(306, 918, 1, .2, t, say(1, home(W))) + pop(714, 918, 1, .8, t, say(-1, child(M))) + rib(510, 1066, 1.05, 1.8, t))
       + g(510, 770, 1, 1, `<rect x="-180" y="-66" width="360" height="132" rx="66" fill="#fff" filter="url(#art-sh)"/>${rib(-112, 6, .42, -9, t, 15)}<text x="38" y="27" text-anchor="middle" fill="url(#art-ms)" font-weight="700"><tspan class="o" font-size="78" font-weight="600">3</tspan><tspan font-size="52" dx="4">か月</tspan></text>`);
   };
-  const S = [{ vb: '10 740 1000 985', dur: 3.6, f: pick }, { vb: '130 716 760 810', dur: 2.8, f: know }, { vb: '10 600 1000 1150', dur: 3.7, f: meet }, { vb: '0 620 1080 1000', dur: 2.8, f: again }, { vb: '60 660 900 890', dur: 2.4, f: open }, { vb: '0 640 1080 1040', dur: 2.9, f: bench }];
+  // 7 結婚相談所も考えたことがある方へ: 期限を決めずに、二人で歩きながら、子ども、お金、住まいのことを1つずつ話す道
+  const walk = t => {
+    const step = (a, i) => -9 * Math.abs(Math.sin(t * 3 + i * 1.6)) * (1 - ss(2.6, 3.1, t));
+    const tree = (x, y, s) => g(x, y, s, .8, '<rect x="-13" y="-120" width="26" height="124" rx="8" fill="#c9a184"/><circle cy="-215" r="112" fill="#cfe6d3"/><circle cx="-56" cy="-155" r="70" fill="#cfe6d3"/><circle cx="58" cy="-152" r="66" fill="#c3dfc9"/>');
+    return g(0, 120, 1, 1, g(150, 640, .5, 1, SUN) + '<path d="M0 900Q300 770 620 850T1080 800V1920H0Z" fill="#dcebd9"/>' + tree(930, 930, .8) + tree(70, 1010, .9)
+      + '<path d="M250 1920C330 1560 960 1420 800 1180C690 1020 330 1060 400 890C420 846 470 836 520 834L556 832C540 850 500 868 500 900C500 1010 940 1000 1000 1190C1060 1420 800 1560 850 1920Z" fill="#f6e7d6"/>'
+      + pop(452, 948, .92, .5, t, chip(home('#8f93a8'))) + pop(720, 1052, 1.02, 1.1, t, chip(coin('#8f93a8'))) + pop(930, 1180, 1.12, 1.7, t, chip(child('#8f93a8')))
+      + g(300, 1290, .92, 1, body(W, 5, step(0, 0))) + g(640, 1290, .92, 1, body(M, -5, step(0, 1))) + rib(470, 1330, .82, 2.3, t));
+  };
+  const S = [{ vb: '10 740 1000 985', dur: 3.6, f: pick }, { vb: '130 716 760 810', dur: 2.8, f: know }, { vb: '10 600 1000 1150', dur: 3.7, f: meet }, { vb: '0 620 1080 1000', dur: 2.8, f: again }, { vb: '60 660 900 890', dur: 2.4, f: open }, { vb: '0 640 1080 1040', dur: 2.9, f: bench }, { vb: '0 640 1080 1060', dur: 3.4, f: walk }];
   const DEFS = '<filter id="art-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#26262e" flood-opacity=".1"/></filter><linearGradient id="art-ms" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d63a68"/><stop offset=".5" stop-color="#b04a93"/><stop offset="1" stop-color="#2a8fc8"/></linearGradient>';
   if (typeof module !== 'undefined') { module.exports = { S, DEFS }; return; } // now-1〜6.svg を作るとき（Node）
 
